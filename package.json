@@ -64,15 +64,15 @@
     "test": "node --test \"test/*.test.mjs\""
   },
   "dependencies": {
-    "@iconify-json/lucide": "1.2.152",
-    "@slidev/parser": "53.1.0"
+    "@iconify-json/lucide": "1.2.161",
+    "@slidev/parser": "53.2.0"
   },
   "peerDependencies": {
     "@slidev/cli": ">=53.1.0 <54"
   },
   "devDependencies": {
-    "@slidev/cli": "53.1.0",
-    "playwright-chromium": "1.64.1"
+    "@slidev/cli": "53.2.0",
+    "playwright-chromium": "1.65.1"
   },
   "allowScripts": {
     "playwright-chromium": true,
