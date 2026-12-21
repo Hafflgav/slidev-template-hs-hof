@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright-chromium'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-const SLIDES = [1, 3, 6, 18]
+const SLIDES = [1, 3, 6, 19]
 const brand = join(root, 'deck', 'brand')
 const parked = join(root, '.slidev', 'brand-geparkt')
 const shots = join(root, '.slidev', 'vorschau-bild')

@@ -38,6 +38,10 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
+## Miragon Brand Toolbox
+
+Der Kartenstapel in `components/QuizTime.vue` (Fächer aus einer Karte je Frage, Austeilen beim Öffnen der Folie) ist aus `QuizTime.vue` der Miragon Brand Toolbox übernommen und angepasst, https://github.com/Miragon/brand-toolbox, Commit `6e63bac`. Dafür gilt die MIT-Lizenz mit demselben Wortlaut und Copyright-Vermerk wie oben. Farben, Schrift und Formen sind nicht übernommen.
+
 ## Schriften
 
 | Schrift | Lizenz | Copyright | Lizenztext |
