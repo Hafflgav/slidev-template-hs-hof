@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useLabels } from '../composables/useLabels'
 import { withBase } from '../utils/withBase'
 
 defineProps<{
@@ -8,6 +9,8 @@ defineProps<{
   source?: string
   frontmatter?: Record<string, unknown>
 }>()
+
+const labels = useLabels()
 </script>
 
 <template>
@@ -17,7 +20,7 @@ defineProps<{
     <img class="diagram__image" :src="withBase(diagram)" :alt="diagramAlt ?? ''">
     <div v-if="$slots.caption || source" class="diagram__caption">
       <slot name="caption" />
-      <p v-if="source" class="diagram__source">Quelle: {{ source }}</p>
+      <p v-if="source" class="diagram__source">{{ labels.source }} {{ source }}</p>
     </div>
   </div>
 </template>

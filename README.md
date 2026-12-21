@@ -169,6 +169,8 @@ layout: cover
 ---
 ```
 
+Die Kopfzeilen für einen englischen Foliensatz stehen in [AUTHORING.md](AUTHORING.md#sprache).
+
 Der Pfad statt des Kurznamens `hs-hof` ist Absicht: Fehlt das Paket, bietet Slidev dann nicht an, ein gleichnamiges Paket aus dem öffentlichen npm-Register zu installieren, das jemand anderes veröffentlicht haben könnte. Der Pfad gilt relativ zur `slides.md`. Liegt sie in einem Unterordner, etwa `folien/slides.md`, heißt er `../node_modules/slidev-theme-hs-hof`, und die Skripte nennen `folien/slides.md`.
 
 Dazu eine `.gitignore`. Die `.gitignore` des Templates nicht kopieren, weil sie `*.tgz` ausschließt:
