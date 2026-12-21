@@ -1,4 +1,4 @@
-/* Markdown-Tabellen, auch in der Vorschau des Präsentationsmodus und im Export. */
+/* Markdown tables, also in the preview of the presenter mode and in exports. */
 .slidev-page .hof-prose table {
   width: 100%;
   border-collapse: collapse;

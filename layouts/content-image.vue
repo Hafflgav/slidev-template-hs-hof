@@ -51,12 +51,12 @@ const labels = useLabels()
   overflow-wrap: anywhere;
 }
 
-/* Rechts oben steht das Logo; Überzeile und Titel halten Abstand. */
+/* The logo is in the top right corner; the kicker and the title keep clear of it. */
 .content-image--left .content-image__body :deep(:is(.hof-kicker, h1)) {
   max-width: calc(100% - 116px);
 }
 
-/* Das Bild beginnt unter dem Logo in der Ecke. */
+/* The image starts below the logo in the corner. */
 .content-image__figure {
   display: flex;
   flex-direction: column;

@@ -5,12 +5,11 @@ dist/
 *.tgz
 .DS_Store
 
-# PDF- und PNG-Exporte (Slidev nennt sie ohne --output slides-export*)
-/folien.pdf
-/folien-klicks.pdf
+# PDF and PNG exports (without --output, Slidev calls them slides-export*)
+/*.pdf
 *-export/
 *-export.*
 
-# Logo der Hochschule: ohne schriftliche Freigabe nicht in dieses öffentliche
-# Repository (siehe docs/quellen.md, offene Punkte).
+# The university's logo must not go into this public repository without written
+# approval (see docs/sources.md, open points).
 deck/brand/

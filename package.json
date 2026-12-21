@@ -1,9 +1,9 @@
 {
   "name": "slidev-theme-hs-hof",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
-  "description": "Slidev-Theme und Beispielfoliensatz im Erscheinungsbild der Website der Hochschule Hof. Inoffiziell, Logo nur nach Freigabe.",
+  "description": "Slidev theme and example deck in the look of the Hochschule Hof website. Unofficial; the logo is not included.",
   "license": "MIT",
   "keywords": [
     "slidev-theme",
@@ -51,28 +51,28 @@
     "global-top.vue",
     "AUTHORING.md",
     "THIRD_PARTY_NOTICES.md",
-    "docs/quellen.md"
+    "docs/sources.md"
   ],
   "scripts": {
     "dev": "slidev deck/slides.md --open",
     "build": "slidev build deck/slides.md",
-    "export": "slidev export deck/slides.md --output folien.pdf",
-    "export:klicks": "slidev export deck/slides.md --with-clicks --output folien-klicks.pdf",
-    "vorschau": "slidev export deck/slides.md --format png --output .slidev/vorschau",
-    "vorschau:bild": "node scripts/vorschau-bild.mjs",
+    "export": "slidev export deck/slides.md --output slides.pdf",
+    "export:clicks": "slidev export deck/slides.md --with-clicks --output slides-clicks.pdf",
+    "preview": "slidev export deck/slides.md --format png --output .slidev/preview",
+    "preview:image": "node scripts/preview-image.mjs",
     "check": "node bin/check.mjs deck/slides.md --self",
     "test": "node --test \"test/*.test.mjs\""
   },
   "dependencies": {
-    "@iconify-json/lucide": "1.2.161",
-    "@slidev/parser": "53.2.0"
+    "@iconify-json/lucide": "1.2.168",
+    "@slidev/parser": "53.5.2"
   },
   "peerDependencies": {
     "@slidev/cli": ">=53.1.0 <54"
   },
   "devDependencies": {
-    "@slidev/cli": "53.2.0",
-    "playwright-chromium": "1.65.1"
+    "@slidev/cli": "53.5.2",
+    "playwright-chromium": "1.66.1"
   },
   "allowScripts": {
     "playwright-chromium": true,

@@ -1,15 +1,17 @@
 # CLAUDE.md
 
-Dieses Repository ist das Slidev-Theme `slidev-theme-hs-hof` (Wurzelverzeichnis) mit einem Beispielfoliensatz in `deck/`. Projektsprache ist Deutsch.
+This repository is the Slidev theme `slidev-theme-hs-hof` (root folder) with an example deck in `deck/`.
+
+The project language is English, in British spelling: code, comments, documentation, messages, the example deck, commit messages, and the titles and descriptions of pull requests. Decks that use the theme can be in any language. Exception: the theme's own labels on slides, such as "Quelle:", are German by default.
 
 @AUTHORING.md
 
-## Änderungen am Theme
+## Changes to the theme
 
-- Gestaltungsquelle ist die Website der Hochschule Hof und, sobald vorhanden, ihre offizielle Richtlinie. Aus dem Miragon-Template stammt nur Mechanik, nie Gestaltung. Neue Werte, Abweichungen und Annahmen in `docs/quellen.md` festhalten.
-- Farbwerte stehen nur in `styles/theme.css`. `setup/mermaid.ts` und `setup/shiki.ts` brauchen Literale und spiegeln diese Werte.
-- Größen in festen px auf der 980 px breiten Folie, keine `vw`-Einheiten: Bildschirm und PDF sollen gleich aussehen.
-- Jedes Layout braucht eine Demo-Folie mit vollständigem Hinweisblock; neue Layouts in `AUTHORING.md` und `README.md` aufnehmen.
-- `deck/brand/` bleibt lokal. Das Hochschullogo nie einchecken, auch nicht in Exporten oder Bildschirmfotos. `docs/vorschau.png` nur mit `npm run vorschau:bild` neu erzeugen; das Skript legt `deck/brand` für die Aufnahme beiseite, damit das Bild den Platzhalter zeigt.
-- Vor dem Abschluss: `npm run check`, `npm run build` und die betroffenen Folien mit `npm run vorschau -- --range N` aus `.slidev/vorschau/` ansehen.
-- Nur auf ausdrücklichen Auftrag: `npm publish`, `private` entfernen, Lizenz ändern, Tags setzen, pushen.
+- The design is based on the website of Hochschule Hof and, as soon as there is one, on its official guideline. The Miragon template only contributes mechanics, never design. Record new values, deviations and assumptions in `docs/sources.md`.
+- Colour values are only in `styles/theme.css`. `setup/mermaid.ts` and `setup/shiki.ts` need literals and mirror these values.
+- Use fixed px sizes on the 980 px wide slide, no `vw` units: the screen and the PDF should look the same.
+- Every layout needs a demo slide with a complete hint block; add new layouts to `AUTHORING.md` and `README.md`.
+- `deck/brand/` stays local. Never commit the university's logo, not even in exports or screenshots. Renew `docs/preview.png` only with `npm run preview:image`; the script moves `deck/brand` aside while it captures the slides, so that the picture shows the placeholder.
+- Before you finish: run `npm run check` and `npm run build`, export the affected slides with `npm run preview -- --range N` and look at them in `.slidev/preview/`.
+- Only when explicitly asked: `npm publish`, remove `private`, change the licence, set tags, push.

@@ -1,0 +1,28 @@
+{
+  "note": "The logo is not in the repository. This file records where each logo file stored locally in deck/brand/ comes from. npm run check compares the checksum.",
+  "files": [
+    {
+      "file": "deck/brand/logo.svg",
+      "sha256": "f15e6320ca9696eb6d273288e3b7a500096886af96b80b5f451328f5321dc36b",
+      "content": "Complete logo of Hochschule Hof (emblem and German wordmark), screen colours, with clear space",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Logo_Hochschule_Hof.svg",
+      "found_on": "https://commons.wikimedia.org/wiki/File:Logo_Hochschule_Hof.svg",
+      "retrieved": "2026-12-21",
+      "method": "File used unmodified. Its SHA-1 checksum c61eb31b90346f7f4feecce20f62ec04e82fd8e6 matches the one stated on Wikimedia Commons.",
+      "officially_provided": false,
+      "rights": "stated as CC BY-SA 4.0 on Wikimedia Commons, trade mark rights not clarified, see docs/sources.md"
+    },
+    {
+      "file": "deck/brand/logo.svg",
+      "sha256": "056a93489cdabd3e13e2f0009e7c882add5d6c1fe65a700062bb375560ef12b1",
+      "content": "Complete logo of Hochschule Hof (emblem and German wordmark), screen colours",
+      "source": "https://www.hof-university.de/fileadmin/user_upload/hochschulkommunikation/2026-10_flyer_a5_kommunikationsdesign_digital.pdf",
+      "source_sha256": "f9ece051f1931a2f6c6d149068d073d0774c084fa546c965d568810f1c2b59b6",
+      "found_on": "https://www.hof-university.de/studium/studiengaenge-und-weiterbildungs-programme/studiengaenge/kommunikationsdesign-ba.html",
+      "retrieved": "2026-11-08",
+      "method": "Page 1 converted to SVG with pdftocairo -svg, the 49 paths of the logo copied unchanged into an SVG file of their own (scripts/logo-from-flyer.sh). Nothing redrawn.",
+      "officially_provided": false,
+      "rights": "not clarified, see docs/sources.md"
+    }
+  ]
+}

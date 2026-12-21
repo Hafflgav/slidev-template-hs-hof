@@ -1,16 +1,26 @@
-# Änderungen
+# Changelog
 
-## 0.1.0 (unveröffentlicht)
+## 0.2.0 (unreleased)
 
-- Theme mit zwölf Layouts: `cover`, `section`, `subsection`, `content`, `content-image`, `compare`, `goodbad`, `hero`, `interactive`, `mermaid`, `diagram`, `closing`
-- Komponenten `Agenda`, `Card`, `CardGrid`, `Figure`, `SplitView`, `StepList`, `Step`
-- Quizfolie mit der Komponente `QuizTime`: animierter Kartenstapel und Podium, Texte deutsch oder englisch
-- Logo in der Ecke und Fußzeile mit Veranstaltung, Kapitel und Seitenzahl
-- Quellenangaben, Agenda und Kapitelfolien folgen der Sprache des Foliensatzes: auf Englisch „Source:“ und „Chapter 1“, sonst „Quelle:“ und „Kapitel 1“
-- Schriften Sora und Source Sans 3 im Paket, keine Anfragen an Google Fonts
-- Syntaxfarben und Mermaid-Farben aus den Hochschulfarben, alle Textpaare mit mindestens 4,5 : 1
-- Prüfung `hof-slides-check` für Folienquellen und Theme
-- Lizenz des Themes und Lizenzhinweise im Build unter `lizenzen/`
-- MIT-Lizenz für Code, Konfiguration und Dokumentation; Name, Logo und Kennzeichen der Hochschule ausgenommen
-- Beispielfoliensatz mit zwei Kapiteln
-- Dokumentation der Quellen, Rechte und Annahmen
+- The repository is in English: documentation, code comments, messages of the check and the example deck
+- Renamed for this: builds put the licence texts into `licenses/` instead of `lizenzen/`; `docs/quellen.md` is now `docs/sources.md`, `docs/logo-herkunft.json` is `docs/logo-provenance.json`; the npm scripts `vorschau`, `vorschau:bild` and `export:klicks` are `preview`, `preview:image` and `export:clicks`
+- The emblem moves on title and closing slides as on the university's website and can be turned off with `logoAnimation: false`; in exports, in the overview and with reduced motion it stands still
+- An empty margin around the logo in an SVG file is cropped on the slides
+- Provenance of the logo file from Wikimedia Commons documented
+- Dependencies updated: Slidev 53.5.2, Lucide icons 1.2.168, Playwright 1.66.1, `actions/setup-node` 7.2.0
+- Because of the Slidev update, all open windows of a deck now follow each other, no longer only the presenter and audience windows; this can be changed in the navigation bar under "Change sync settings"
+
+## 0.1.0 (unreleased)
+
+- Theme with twelve layouts: `cover`, `section`, `subsection`, `content`, `content-image`, `compare`, `goodbad`, `hero`, `interactive`, `mermaid`, `diagram`, `closing`
+- Components `Agenda`, `Card`, `CardGrid`, `Figure`, `SplitView`, `StepList`, `Step`
+- Quiz slide with the component `QuizTime`: animated card stack and podium, texts in German or English
+- Logo in the corner and footer with course, chapter and page number
+- Source captions, agenda and chapter slides follow the language of the deck: "Source:" and "Chapter 1" in English, otherwise "Quelle:" and "Kapitel 1"
+- Fonts Sora and Source Sans 3 in the package, no requests to Google Fonts
+- Syntax colours and Mermaid colours from the university's palette, all text pairs with at least 4.5:1
+- Check `hof-slides-check` for slide sources and the theme
+- Licence of the theme and licence notices in the build under `lizenzen/`
+- MIT licence for code, configuration and documentation; name, logo and marks of the university excluded
+- Example deck with two chapters
+- Documentation of sources, rights and assumptions

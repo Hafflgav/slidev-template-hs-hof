@@ -21,7 +21,7 @@ withDefaults(defineProps<{
   gap: 20px;
 }
 
-/* Bündige Farbkacheln wie auf der Startseite der Website. */
+/* Colour tiles without gaps, as on the website's home page. */
 .card-grid--flush {
   gap: 0;
 }

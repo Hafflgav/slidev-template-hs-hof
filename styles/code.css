@@ -1,5 +1,5 @@
-/* Codeblöcke und Inline-Code. Slidev setzt Abstand und Größe mit !important.
-   Die Syntaxfarben kommen aus setup/shiki.ts. */
+/* Code blocks and inline code. Slidev sets spacing and size with !important.
+   The syntax colours come from setup/shiki.ts. */
 .slidev-code,
 .slidev-layout pre.slidev-code {
   padding: 16px 20px !important;
@@ -16,8 +16,8 @@
   font-size: 0.88em;
 }
 
-/* Auf Farbflächen eine zur Fläche passende Abtönung, die den Kontrast hält
-   (Werte in styles/theme.css). */
+/* On coloured areas, a shade that suits the area and keeps the contrast
+   (values in styles/theme.css). */
 .hof-plane :not(pre) > code,
 :is(.section, .hero) h1 code {
   background: var(--hof-code-bg);

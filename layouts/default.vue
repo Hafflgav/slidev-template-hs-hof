@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Folien ohne layout-Angabe sehen so aus wie content.
+// Slides without a layout look like content.
 import Content from './content.vue'
 </script>
 

@@ -1,8 +1,8 @@
 /*
- * Schriften liegen im Theme, damit Foliensätze offline laufen und kein Browser
- * Google Fonts anfragt. Source Sans 3 ist die unveränderte Upstream-Datei, weil
- * "Source" ein reservierter Schriftname ist und Teilmengen ihn nicht führen
- * dürften. Lizenztexte liegen neben den Dateien.
+ * The fonts are part of the theme, so that decks work offline and no browser
+ * sends requests to Google Fonts. Source Sans 3 is the unmodified upstream file,
+ * because "Source" is a reserved font name that subsets must not use. The
+ * licence texts are next to the files.
  */
 @font-face {
   font-family: 'Sora';

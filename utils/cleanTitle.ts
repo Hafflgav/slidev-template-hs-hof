@@ -1,5 +1,5 @@
-// Titel ohne Markdown-Zeichen für Agenda und Fußzeile. Inline-Code bleibt
-// wörtlich (snake_case, __init__), &shy; wird zum weichen Trennstrich.
+// Titles without Markdown characters for the agenda and the footer. Inline code
+// stays as written (snake_case, __init__), &shy; becomes a soft hyphen.
 export function cleanTitle(value: unknown) {
   const code: string[] = []
   return String(value ?? '')

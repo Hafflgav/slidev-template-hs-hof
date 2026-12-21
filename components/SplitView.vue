@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 
 const props = withDefaults(defineProps<{
-  /** Spaltenverhältnis Visual/Text, zum Beispiel "1.5/1" */
+  /** Column ratio visual/text, for example "1.5/1" */
   ratio?: string
   reverse?: boolean
 }>(), {

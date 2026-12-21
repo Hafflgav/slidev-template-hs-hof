@@ -1,7 +1,7 @@
-// Syntaxfarben aus den Hochschulfarben. Jede Farbe erreicht auf dem Codegrund
-// #F0F5F8 mindestens 4,5 : 1: Schwarz 19,1, Grau #575757 6,6, Blau 4,5.
-// Unterschiede entstehen zusätzlich über fett und kursiv. Shiki braucht
-// Literale; die Werte entsprechen den Tokens in styles/theme.css.
+// Syntax colours from the university's palette. Every colour reaches at least
+// 4.5:1 on the code background #F0F5F8: black 19.1, grey #575757 6.6, blue 4.5.
+// Bold and italic add further distinctions. Shiki needs literals; the values match
+// the tokens in styles/theme.css.
 export default () => ({
   theme: {
     name: 'hochschule-hof',

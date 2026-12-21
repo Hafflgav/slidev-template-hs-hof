@@ -2,11 +2,11 @@ import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSyn
 import { dirname, extname, join, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-// Jedes Kapitel hält seine Dateien in chapter/<kapitel>/resources/. Slidev kennt
-// nur einen public-Ordner, deshalb stellt dieses Plugin die Dateien unter
-// /resources/<kapitel>/<datei> bereit: im Dev-Server (auch für den Export) und
-// als Kopie im Build. Außerdem legt es dem Build die MIT-Lizenz des Themes und
-// die Lizenzhinweise bei; ein gebauter Foliensatz enthält Code des Themes.
+// Every chapter keeps its files in chapter/<chapter>/resources/. Slidev knows
+// only one public folder, so this plugin serves the files under
+// /resources/<chapter>/<file>: in the dev server (also for exports) and as copies
+// in the build. It also adds the theme's MIT licence and the licence notices to
+// the build, because a built deck contains code of the theme.
 const THEME = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const NOTICES = ['LICENSE', 'THIRD_PARTY_NOTICES.md', 'assets/fonts/OFL-Sora.txt', 'assets/fonts/OFL-SourceSans3.md']
 
@@ -24,7 +24,7 @@ const MIME: Record<string, string> = {
   '.json': 'application/json',
 }
 
-// URLs in NFC, damit Dateinamen mit Umlauten unabhängig vom Dateisystem passen.
+// URLs in NFC, so that file names with umlauts match on every file system.
 function collect(chapterDir: string) {
   const out: { url: string, file: string }[] = []
   if (!existsSync(chapterDir))
@@ -82,10 +82,10 @@ export default (options: { userRoot: string }) => {
         mkdirSync(dirname(target), { recursive: true })
         copyFileSync(file, target)
       }
-      mkdirSync(join(outDir, 'lizenzen'), { recursive: true })
+      mkdirSync(join(outDir, 'licenses'), { recursive: true })
       for (const notice of NOTICES) {
         if (existsSync(join(THEME, notice)))
-          copyFileSync(join(THEME, notice), join(outDir, 'lizenzen', notice.split('/').pop()!))
+          copyFileSync(join(THEME, notice), join(outDir, 'licenses', notice.split('/').pop()!))
       }
     },
   }]

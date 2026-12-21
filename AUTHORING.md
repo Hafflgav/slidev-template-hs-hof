@@ -1,19 +1,19 @@
-# Folien schreiben mit dem Theme der Hochschule Hof
+# Writing slides with the Hochschule Hof theme
 
-Diese Regeln gelten für jeden Foliensatz mit `slidev-theme-hs-hof`, für Menschen wie für Coding-Agenten. Jede Regel hat einen Grund; die Gestaltung folgt der Website der Hochschule Hof (Belege in `docs/quellen.md` des Templates).
+These rules apply to every deck that uses `slidev-theme-hs-hof`, for people and coding agents alike. Every rule has a reason; the design follows the website of Hochschule Hof (evidence in the template's `docs/sources.md`).
 
-Pfade: Die Einstiegsdatei heißt im Template `deck/slides.md`, in einem eigenen Repository meist `slides.md`. Die Demo-Folien liegen im Template unter `deck/`, in einem eigenen Repository unter `node_modules/slidev-theme-hs-hof/deck/`.
+Paths: the entry file is called `deck/slides.md` in the template and usually `slides.md` in a repository of your own. The demo slides are in `deck/` in the template and in `node_modules/slidev-theme-hs-hof/deck/` in a repository of your own.
 
-## Arbeitsweise
+## Workflow
 
-1. Die passende Demo-Folie kopieren und den Inhalt ersetzen. Titel, Agenda und Abschluss stehen in `slides.md`, die übrigen Layouts in `chapter/`. Die erste Demo-Folie jedes Layouts hat oben einen Hinweisblock mit PFLICHT, OPTIONAL, GRENZE und VERWENDUNG. In eigenen Folien kann er entfallen.
-2. Ein Foliensatz hat eine Sprache, in der Regel Deutsch. Code, Produktnamen und Fachbegriffe bleiben unverändert.
-3. Sprechernotizen stehen als letzter Kommentar am Ende der Folie. Slidev übernimmt nur diesen Kommentar als Notiz.
-4. Vor dem Abschluss müssen `npm run check` und `npm run build` fehlerfrei laufen. Geänderte Folien als PNG ansehen: `npm run vorschau -- --range N` schreibt sie nach `.slidev/vorschau/`.
+1. Copy the matching demo slide and replace the content. The title, agenda and closing are in `slides.md`, the other layouts in `chapter/`. The first demo slide of each layout has a hint block at the top with REQUIRED, OPTIONAL, LIMIT and USE. You can leave it out of your own slides.
+2. A deck has one language, usually German. Code, product names and technical terms stay unchanged.
+3. Speaker notes are the last comment at the end of the slide. Slidev only uses this comment as the note.
+4. Before you finish, `npm run check` and `npm run build` must run without errors. Look at changed slides as PNG: `npm run preview -- --range N` writes them to `.slidev/preview/`.
 
-## Sprache
+## Language
 
-Ohne Angabe ist ein Foliensatz deutsch. Für einen englischen gehören zwei Angaben in die Kopfzeilen der Einstiegsdatei. Mit `lang` allein behandelt der Browser alle Folien nach der ersten weiter als deutsch:
+Without a setting, a deck is German. An English deck needs two settings in the headmatter of the entry file. With `lang` alone, the browser still treats all slides after the first one as German:
 
 ```yaml
 lang: en
@@ -21,112 +21,112 @@ htmlAttrs:
   lang: en
 ```
 
-Vor Quellenangaben steht dann „Source:“ statt „Quelle:“, in der Agenda und auf Kapitelfolien „Chapter 1“ statt „Kapitel 1“, und der Browser trennt und liest den Text nach englischen Regeln. In jeder anderen Sprache bleiben diese Beschriftungen deutsch.
+The theme then shows "Source:" instead of "Quelle:" before a source and "Chapter 1" instead of "Kapitel 1" in the agenda and on chapter slides, and the browser hyphenates and reads the text by English rules. In every other language, these labels stay German.
 
-Andere Vorgaben bleiben auch in einem englischen Foliensatz deutsch und werden je Folie ersetzt: „Kontakt“ mit `contactLabel`, die Beschriftungen von `goodbad` mit `leftLabel`, `rightLabel`, `goodLabel` und `badLabel`.
+Other defaults stay German even in an English deck and are replaced slide by slide: "Kontakt" with `contactLabel`, and the labels of `goodbad` with `leftLabel`, `rightLabel`, `goodLabel` and `badLabel`.
 
 ## Layouts
 
-| Layout | Wofür | Pflicht | Optional | Grenze |
+| Layout | Used for | Required | Optional | Limit |
 |---|---|---|---|---|
-| `cover` | Titelfolie | `# Titel` | `kicker`, Untertitel, `meta`, `image` mit `imageAlt` | Titel höchstens zwei Zeilen |
-| `section` | Kapitelanfang | `# Titel` | Absatz, `kicker`, `color` | Titel höchstens drei kurze Zeilen |
-| `subsection` | Abschnitt im Kapitel | `# Titel` | `kicker`, ein Satz | eine Zeile |
-| `content` | Inhalte aller Art | `# Titel` | `kicker`, Text, Liste, Code, Tabelle, Komponenten | fünf Punkte ohne Unterpunkte, 12 Zeilen Code, 7 Tabellenzeilen |
-| `content-image` | Text mit Bild | `# Titel`, `image`, `imageAlt` | `kicker`, `side`, `fit`, `source` | vier Punkte, ein Bild |
-| `compare` | zwei Varianten | `# Titel`, `::left::`, `::right::` | `kicker`, `###` je Seite | vier Punkte je Seite |
-| `goodbad` | Welche Variante ist richtig? | `# Frage`, `::left::`, `::right::`, `leftIsGood` | `kicker`, `::legend::`, `leftLabel`, `rightLabel`, `goodLabel`, `badLabel` | Begründung in einem Satz |
-| `hero` | Leitfrage oder Kernaussage | `# Frage` | ein bis zwei Sätze, `color`, `side` | vier Zeilen in der Fläche |
-| `interactive` | Übung, Diskussion, Abstimmung | `# Aufgabe` | `kicker`, `icon`, `color`, ein bis zwei Sätze | eine Aufgabe |
-| `mermaid` | Diagramm aus Text | `# Titel`, ein `mermaid`-Block | `kicker`, `::caption::` | etwa zehn Knoten |
-| `diagram` | exportiertes Diagramm | `# Titel`, `diagram`, `diagramAlt` | `kicker`, `source`, `::caption::` | ein Diagramm |
-| `closing` | Abschluss | `# Titel` | `kicker`, Satz, `::contact::`, `contactLabel` | Titel höchstens zwei Zeilen, vier Kontaktzeilen |
+| `cover` | title slide | `# Title` | `kicker`, subtitle, `meta`, `image` with `imageAlt` | title at most two lines |
+| `section` | start of a chapter | `# Title` | paragraph, `kicker`, `color` | title at most three short lines |
+| `subsection` | part of a chapter | `# Title` | `kicker`, one sentence | one line |
+| `content` | content of all kinds | `# Title` | `kicker`, text, list, code, table, components | five items without nested items, 12 lines of code, 7 table rows |
+| `content-image` | text with an image | `# Title`, `image`, `imageAlt` | `kicker`, `side`, `fit`, `source` | four items, one image |
+| `compare` | two options | `# Title`, `::left::`, `::right::` | `kicker`, `###` on each side | four items per side |
+| `goodbad` | which option is right? | `# Question`, `::left::`, `::right::`, `leftIsGood` | `kicker`, `::legend::`, `leftLabel`, `rightLabel`, `goodLabel`, `badLabel` | reason in one sentence |
+| `hero` | key question or key message | `# Question` | one or two sentences, `color`, `side` | four lines in the area |
+| `interactive` | exercise, discussion, vote | `# Task` | `kicker`, `icon`, `color`, one or two sentences | one task |
+| `mermaid` | diagram from text | `# Title`, one `mermaid` block | `kicker`, `::caption::` | about ten nodes |
+| `diagram` | exported diagram | `# Title`, `diagram`, `diagramAlt` | `kicker`, `source`, `::caption::` | one diagram |
+| `closing` | last slide | `# Title` | `kicker`, sentence, `::contact::`, `contactLabel` | title at most two lines, four contact lines |
 
-Folien ohne `layout` sehen aus wie `content`. `color` kennt `yellow`, `green`, `red` und `blue`; die Textfarbe passt das Theme selbst an. `section` wechselt die Farbe automatisch von Kapitel zu Kapitel, die Agenda übernimmt sie. Bei `goodbad` `leftIsGood` von Folie zu Folie wechseln, damit die Lösung nicht immer auf derselben Seite steht.
+Slides without a `layout` look like `content`. `color` accepts `yellow`, `green`, `red` and `blue`; the theme sets the matching text colour itself. `section` changes the colour from chapter to chapter automatically, and the agenda uses the same colours. In `goodbad`, alternate `leftIsGood` from slide to slide, so that the answer is not always on the same side.
 
-Kontaktzeilen auf der Abschlussfolie durch Leerzeilen trennen, sonst laufen sie in eine Zeile:
+Separate the contact lines on the closing slide with blank lines, otherwise they run into one line:
 
 ```md
 ::contact::
 
-Name der Lehrperson
+Name of the lecturer
 
-Fakultät · Raum
+Department · Room
 
-vorname.nachname@hof-university.de
+firstname.lastname@hof-university.de
 ```
 
-## Komponenten
+## Components
 
 ```md
 <Agenda></Agenda>
 
 <CardGrid cols="3">
-<Card title="Titel" icon="i-lucide-download">Text mit `Code` und **Hervorhebung**.</Card>
+<Card title="Title" icon="i-lucide-download">Text with `code` and **emphasis**.</Card>
 </CardGrid>
 
-<Figure src="/resources/01-kapitel/bild.svg" alt="Was das Bild zeigt" caption="Bildunterschrift" source="Quelle"></Figure>
+<Figure src="/resources/01-chapter/image.svg" alt="What the image shows" caption="Caption" source="Source"></Figure>
 
 <SplitView ratio="1/2">
 <template #visual>
-<Figure src="/resources/01-kapitel/bild.svg" alt="Was das Bild zeigt"></Figure>
+<Figure src="/resources/01-chapter/image.svg" alt="What the image shows"></Figure>
 </template>
 
-- Erklärung
+- Explanation
 
 </SplitView>
 
 <StepList>
-<Step label="Erfassen">Bestellung aufnehmen.</Step>
-<Step label="Prüfen">Verfügbarkeit klären.</Step>
+<Step label="Record">Take the order.</Step>
+<Step label="Check">Clarify the availability.</Step>
 </StepList>
 ```
 
-- `Agenda` gehört auf eine `content`-Folie. Sie liest die Kapitel aus allen `section`-Folien, bis sechs als Farbkacheln, ab sieben als Liste.
-- `Card` hat `color` mit `soft` (Standard, hellgrau), `yellow`, `green`, `red` oder `blue`. Ohne `flush` haben Karten Abstand. `CardGrid flush` setzt sie bündig nebeneinander wie die Kacheln der Website und ist für farbige Karten gedacht.
-- `Figure` zeigt ein Bild höchstens 300 px hoch. `height="250px"` ändert das; eine Zahl ohne Einheit gilt als px. Große Bilder gehören in die Layouts `content-image` oder `diagram`.
-- Komponenten mit schließendem Tag schreiben. `Card` und `Step` dürfen in einer Zeile stehen, Inline-Markdown darin funktioniert trotzdem, wenn die Komponente allein in ihrer Zeile steht und höchstens drei Leerzeichen eingerückt ist. In anderen Komponenten Markdown durch Leerzeilen vom Tag trennen.
+- `Agenda` belongs on a `content` slide. It reads the chapters from all `section` slides and shows up to six as colour tiles, seven or more as a list.
+- `Card` has `color` with `soft` (default, light grey), `yellow`, `green`, `red` or `blue`. Without `flush`, cards have gaps. `CardGrid flush` puts them side by side without gaps, like the tiles on the website, and is meant for coloured cards.
+- `Figure` shows an image at most 300 px high. `height="250px"` changes that; a number without a unit counts as px. Large images belong in the layouts `content-image` or `diagram`.
+- Write components with a closing tag. `Card` and `Step` may be on a single line; inline Markdown in them still works as long as the component is alone on its line and indented by at most three spaces. In other components, separate Markdown from the tag with blank lines.
 
-### Quizfolie
+### Quiz slide
 
-`QuizTime` kündigt ein Live-Quiz an, etwa in Kahoot, zum Beispiel am Ende eines Kapitels. Die Komponente steht allein auf einer `content`-Folie. `# Titel` entfällt, weil `name` die Überschrift ist:
+`QuizTime` announces a live quiz, for example a Kahoot at the end of a chapter. The component stands alone on a `content` slide. There is no `# Title`, because `name` is the heading:
 
 ```md
-<QuizTime name="BPMN-Grundlagen" questions="5" join="https://kahoot.it"></QuizTime>
+<QuizTime name="BPMN basics" questions="5" join="https://kahoot.it"></QuizTime>
 ```
 
-| Option | Pflicht | Bedeutung |
+| Option | Required | Meaning |
 |---|---|---|
-| `name` | ja | Name des Quiz, höchstens zwei Zeilen |
-| `questions` | ja | Zahl der Fragen, bestimmt auch die Zahl der Karten |
-| `join` | nein | Seite, auf der die Teilnehmenden beitreten. Sie steht ohne `https://` zum Abtippen auf der Folie, also eine kurze Adresse wählen |
-| `href` | nein | Seite, auf der die Lehrperson das Quiz startet. Nur damit erscheint der Startknopf |
+| `name` | yes | name of the quiz, at most two lines |
+| `questions` | yes | number of questions, also sets the number of cards |
+| `join` | no | page where the participants join. The slide shows it without `https://` for typing it in, so choose a short address |
+| `href` | no | page where the lecturer starts the quiz. The start button only appears with it |
 
-- Die Animation läuft bei jedem Öffnen der Folie, ohne Klick. Übersicht, Export und Geräte mit der Einstellung „Bewegung reduzieren“ zeigen sofort den Endzustand.
-- Die festen Texte wie „Mitmachen auf“ sind deutsch. In einem englischen Foliensatz stehen sie auf Englisch, sobald die Kopfzeilen `htmlAttrs: { lang: en }` enthalten.
+- The animation plays every time the slide opens, without a click. The overview, exports and devices with the setting "Reduce motion" show the end state right away.
+- The fixed texts such as "Mitmachen auf" are German. In an English deck they are in English as soon as the headmatter contains `htmlAttrs: { lang: en }`.
 
-## Gestaltung
+## Design
 
-- **Farben** kommen nur über Layouts und `color`-Optionen. Keine Farbwerte, keine Farbklassen und kein rohes HTML in Folien. So bleiben alle Kombinationen lesbar: Schwarz auf Gelb, Grün und Rot, Weiß auf Blau.
-- **`class` und `style`** nur für Abstände und Größen, etwa `<Card class="mt-4">`.
-- **Schrift nie verkleinern**, um Inhalt unterzubringen. Kürzen, auf zwei Folien teilen oder `<v-clicks>` nutzen. Fließtext ist mit 18 px auf Projektion ausgelegt.
-- **Höchstens fünf Punkte** pro Liste und keine Unterpunkte, in `compare`, `content-image` und `goodbad` höchstens vier.
-- **Code** mit höchstens zwölf Zeilen und 80 Zeichen pro Zeile, in einer Spalte von `compare`, `content-image` und `goodbad` etwa 40.
-- **Lange Komposita** in Titeln mit `&shy;` an der Wortfuge trennen, etwa `Geschäftsprozess&shy;modellierung`. Sonst trennt der Browser nach Silben. Im Quadrat der Kapitelfolie (`section`) passen nur etwa zwölf Zeichen in eine Zeile; längere Wortteile trennt der Browser dort trotzdem nach Silben, also kurze Wörter wählen.
-- **Bilder** brauchen einen Alternativtext (`alt`, `imageAlt`, `diagramAlt`), rein dekorative ein leeres. Fremde Bilder brauchen eine Quelle (`source`) und das Recht zur Nutzung.
-- **Diagramme** müssen im PNG noch lesbar sein: Beschriftungen von etwa 14 px oder mehr auf der Folie. Breite Diagramme bekommen eine eigene Folie im Layout `diagram`. Tortendiagramme haben höchstens vier Segmente, weil das Theme nur vier Farben dafür hat. Exporte aus Werkzeugen behalten deren Schrift, meist Arial.
-- **Eigene SVG-Grafiken** laden als Bild keine Schriften der Folie. Beschriftungen vor dem Export in Pfade umwandeln oder, wie die Grafiken im Template, Arial verwenden.
-- **Icons** stammen aus Lucide und werden als vollständige Klasse geschrieben, etwa `i-lucide-pencil`. `npm run check` meldet Namen, die es nicht gibt.
-- **Logo** nie verändern, umfärben oder neu zeichnen. Das Theme platziert es selbst und nur auf Weiß.
+- **Colours** only come from layouts and `color` options. No colour values, no colour classes and no raw HTML in slides. This keeps all combinations readable: black on yellow, green and red, white on blue.
+- **`class` and `style`** only for spacing and size, for example `<Card class="mt-4">`.
+- **Never make text smaller** to fit in more content. Shorten it, split it across two slides or use `<v-clicks>`. Body text is set at 18 px for projection.
+- **At most five items** per list and no nested items, at most four in `compare`, `content-image` and `goodbad`.
+- **Code** with at most twelve lines and 80 characters per line, about 40 in a column of `compare`, `content-image` and `goodbad`.
+- **Long German compounds** in titles need `&shy;` where the words join, for example `Geschäftsprozess&shy;modellierung`. Otherwise the browser breaks them by syllable. Only about twelve characters fit on a line in the square of the chapter slide (`section`); the browser breaks longer parts by syllable there anyway, so choose short words.
+- **Images** need an alternative text (`alt`, `imageAlt`, `diagramAlt`), purely decorative ones an empty one. Third-party images need a source (`source`) and the right to use them.
+- **Diagrams** must still be readable in the PNG: labels of about 14 px or more on the slide. Wide diagrams get a slide of their own with the layout `diagram`. Pie charts have at most four slices, because the theme only has four colours for them. Exports from tools keep the font of the tool, usually Arial.
+- **Your own SVG graphics** do not load the fonts of the slide when they are used as images. Convert labels to paths before the export or, like the graphics in the template, use Arial.
+- **Icons** come from Lucide and are written as a full class, for example `i-lucide-pencil`. `npm run check` reports names that do not exist.
+- **Logo:** never change, recolour or redraw it. The theme places it itself and only on white. On title and closing slides it moves as on the website; `logoAnimation: false` under `themeConfig` turns that off.
 
-## Dateien und Pfade
+## Files and paths
 
-- Ein Kapitel ist ein Ordner `chapter/NN-name/` mit `NN-name.md` und bei Bedarf `resources/`. Die Datei beginnt mit einer `section`-Folie und wird in der Einstiegsdatei mit `src: ./chapter/NN-name/NN-name.md` eingebunden.
-- Bilder aus `resources/` über `<Figure src="/resources/NN-name/datei" alt="…"></Figure>` oder die Layout-Optionen `image` und `diagram` einbinden. Ein Markdown-Bild mit `/resources/…` bricht den Build ab; `npm run check` meldet das vorher, ebenso Pfade, die es nicht gibt.
-- Diagramme: einfache Abläufe als `mermaid`-Block, BPMN und andere Notationen als SVG-Export aus dem Werkzeug (Camunda Modeler, bpmn.io) mit dem Layout `diagram`.
+- A chapter is a folder `chapter/NN-name/` with `NN-name.md` and, if needed, `resources/`. The file starts with a `section` slide and is included in the entry file with `src: ./chapter/NN-name/NN-name.md`.
+- Include images from `resources/` with `<Figure src="/resources/NN-name/file" alt="…"></Figure>` or the layout options `image` and `diagram`. A Markdown image with `/resources/…` breaks the build; `npm run check` reports that beforehand, as well as paths that do not exist.
+- Diagrams: simple flows as a `mermaid` block, BPMN and other notations as an SVG export from the tool (Camunda Modeler, bpmn.io) with the layout `diagram`.
 
-## Nicht tun
+## Do not
 
-- Das Hochschullogo einchecken, solange keine Freigabe vorliegt.
-- Farben erfinden oder aus anderen Quellen übernehmen.
-- Ohne Rücksprache veröffentlichen (`npm publish`), `private` entfernen oder eine Lizenz festlegen oder ändern.
+- Commit the university's logo as long as there is no approval.
+- Invent colours or take them from other sources.
+- Publish (`npm publish`), remove `private` or set or change a licence without asking.

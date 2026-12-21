@@ -1,4 +1,4 @@
-/* Einstieg, den Slidev automatisch lädt. Tokens nie in scoped Styles setzen. */
+/* Entry point that Slidev loads automatically. Never set tokens in scoped styles. */
 @import './theme.css';
 @import './fonts.css';
 @import './prose.css';

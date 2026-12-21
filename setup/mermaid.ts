@@ -1,9 +1,9 @@
-// Mermaid rechnet mit diesen Werten (Kontrastfarben), deshalb müssen es Literale
-// sein: CSS-Variablen würden hier nicht aufgelöst. Die Werte entsprechen den
-// Tokens in styles/theme.css.
+// Mermaid calculates with these values (contrast colours), so they have to be
+// literals: CSS variables would not be resolved here. The values match the
+// tokens in styles/theme.css.
 export default () => ({
   theme: 'base',
-  // Flache Formen ohne Schatten und Verlauf, wie auf der Website.
+  // Flat shapes without shadows or gradients, as on the website.
   look: 'classic',
   themeVariables: {
     primaryColor: '#F0F5F8',
@@ -18,7 +18,7 @@ export default () => ({
     noteBkgColor: '#FECE00',
     noteBorderColor: '#000000',
     noteTextColor: '#000000',
-    // Tortendiagramme: höchstens vier Segmente, alle mit schwarzer Schrift lesbar.
+    // Pie charts: at most four slices, all readable with black text.
     pie1: '#FECE00',
     pie2: '#0BDA7D',
     pie3: '#EE0D1E',
@@ -30,7 +30,7 @@ export default () => ({
     useGradient: false,
     dropShadow: 'none',
     fontFamily: '\'Source Sans 3\', sans-serif',
-    // Diagramme werden meist verkleinert; 20 px ergeben auf der Folie etwa 16 px.
+    // Diagrams are usually scaled down; 20 px end up as about 16 px on the slide.
     fontSize: '20px',
   },
 })

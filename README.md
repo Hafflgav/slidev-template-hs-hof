@@ -1,12 +1,12 @@
-# Slidev-Template der Hochschule Hof
+# Slidev template for Hochschule Hof
 
-Ein wiederverwendbares [Slidev](https://sli.dev)-Template für Lehrveranstaltungen im Erscheinungsbild der Website der Hochschule Hof. Es enthält ein Theme mit zwölf Layouts, einen Beispielfoliensatz, eine Prüfung für Folienquellen und diese Anleitung.
+A reusable [Slidev](https://sli.dev) template for courses, in the look of the website of Hochschule Hof (Hof University of Applied Sciences). It contains a theme with twelve layouts, an example deck, a check for slide sources and this guide.
 
-> **Inoffiziell.** Die Hochschule Hof hat dieses Template nicht freigegeben. Ihr Logo ist nicht im Repository enthalten, weil die Nutzungsrechte noch nicht geklärt sind. Herkunft, Rechte und Annahmen stehen in [docs/quellen.md](docs/quellen.md).
+> **Unofficial.** Hochschule Hof has not approved this template. Its logo is not in the repository, because the rights to use it are not clarified yet. Origin, rights and assumptions are described in [docs/sources.md](docs/sources.md).
 
-![Vorschau des Beispielfoliensatzes mit Logo-Platzhalter: Titelfolie, Kapitelfolie, Inhaltsfolie mit Farbkacheln und Abschlussfolie](docs/vorschau.png)
+![Preview of the example deck with a logo placeholder: title slide, chapter slide, content slide with colour tiles and closing slide](docs/preview.png)
 
-## Schnellstart
+## Quick start
 
 ```bash
 git clone https://github.com/Hafflgav/slidev-template-hs-hof.git
@@ -15,100 +15,118 @@ npm ci
 npm run dev
 ```
 
-`npm run dev` öffnet den Beispielfoliensatz im Browser unter http://localhost:3030.
+`npm run dev` opens the example deck in the browser at http://localhost:3030.
 
-## Voraussetzungen
+## Requirements
 
-- Node.js 22.22 oder neuer und npm. Geprüft mit Node.js 22.23, 24.22 und 26.13.
-- Für den Export als PDF oder PNG Chromium. `npm ci` lädt es einmalig über `playwright-chromium` (rund 570 MB). Wer nicht exportiert, setzt vorher `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1`.
+- Node.js 22.22 or newer and npm. Tested with Node.js 22.24, 24.24 and 26.15.
+- Chromium for the export as PDF or PNG. `npm ci` downloads it once through `playwright-chromium` (unpacked about 620 MB on macOS, 750 MB on Linux and 1.1 GB on Windows). If you do not export, set `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1` first.
 
-Ab npm 12 sind Installationsskripte von Abhängigkeiten gesperrt. `allowScripts` in der `package.json` gibt das Skript von `playwright-chromium` frei. `fsevents` braucht sein Skript nicht, weil es die kompilierte Datei bereits mitbringt, und bleibt gesperrt.
+From npm 12 on, install scripts of dependencies are blocked. `allowScripts` in `package.json` allows the script of `playwright-chromium`. `fsevents` does not need its script, because it already ships the compiled file, and stays blocked.
 
-## Logo einrichten
+## Set up the logo
 
-Das Theme sucht das Logo unter `brand/logo.svg` im Ordner des Foliensatzes, hier also unter `deck/brand/logo.svg`. Fehlt die Datei, zeigen die Folien einen gestrichelten Platzhalter.
+The theme looks for the logo at `brand/logo.svg` in the deck's folder, so here at `deck/brand/logo.svg`. Without the file, the slides show a dashed placeholder.
 
-1. **Empfohlen:** eine freigegebene Logodatei bei der Hochschulkommunikation anfordern und als `deck/brand/logo.svg` ablegen (`logo.png` und `logo.webp` sind ebenfalls möglich). Ihre Herkunft danach in [docs/logo-herkunft.json](docs/logo-herkunft.json) eintragen, sonst meldet `npm run check` einen Fehler.
-2. **Bis dahin:** `bash scripts/logo-aus-flyer.sh` erzeugt die Datei lokal aus einem öffentlichen Flyer der Hochschule und prüft sie gegen die dokumentierten Prüfsummen. Dafür werden `curl`, `pdftocairo` (Poppler, etwa `brew install poppler`), `python3` und `shasum` gebraucht. Geprüft mit Poppler 26.11.0 und cairo 1.18.6.
+1. **Recommended:** ask the university's communications team for an approved logo file and save it as `deck/brand/logo.svg` (`logo.png` and `logo.webp` work too). Then record its provenance in [docs/logo-provenance.json](docs/logo-provenance.json), otherwise `npm run check` reports an error.
+2. **Until then:** download [Logo_Hochschule_Hof.svg](https://commons.wikimedia.org/wiki/File:Logo_Hochschule_Hof.svg) from Wikimedia Commons and save it there. Its provenance is already recorded.
 
-Auch dieser Weg ist nicht freigegeben: Folien, PDFs und Builds, die Studierende erhalten oder die veröffentlicht werden, enthalten das Logo (offener Punkt 1 in [docs/quellen.md](docs/quellen.md)).
+   ```bash
+   mkdir -p deck/brand
+   cp ~/Downloads/Logo_Hochschule_Hof.svg deck/brand/logo.svg
+   ```
 
-Die Logodatei nicht einchecken. `deck/brand/` steht in `.gitignore`. `npm run check` findet Kopien der Logodatei außerhalb von `deck/brand/` schon vor dem Commit. Ob `deck/brand/` oder Exporte trotzdem eingecheckt wurden, meldet die CI erst nach dem Push.
+3. **Or:** `bash scripts/logo-from-flyer.sh` creates the file locally from a public flyer of the university and compares it with the documented checksums. This needs `curl`, `pdftocairo` (Poppler, for example `brew install poppler`), `python3` and `shasum`. Tested with Poppler 26.11.0 and cairo 1.18.6.
 
-## Befehle
+Options 2 and 3 are not approved: slides, PDFs and builds that students receive or that are published contain the logo (open point 1 in [docs/sources.md](docs/sources.md)).
 
-| Befehl | Ergebnis |
-|---|---|
-| `npm run dev` | Vorschau mit Live-Aktualisierung; `o` öffnet die Übersicht, der Präsentationsmodus liegt unter http://localhost:3030/presenter/ |
-| `npm run check` | Prüfung der Folienquellen und des Themes, siehe unten |
-| `npm run build` | statische Website in `deck/dist` |
-| `npm run export` | `folien.pdf`, eine Seite pro Folie im Endzustand |
-| `npm run export:klicks` | `folien-klicks.pdf`, eine Seite pro Klickschritt |
-| `npm run vorschau` | jede Folie als PNG in `.slidev/vorschau/`; eine einzelne mit `npm run vorschau -- --range 5` |
-| `npm run vorschau:bild` | erneuert `docs/vorschau.png` aus den Folien 1, 3, 6 und 19; legt `deck/brand/` dafür kurz beiseite, damit das Bild den Platzhalter zeigt |
+Do not commit the logo file. `deck/brand/` is in `.gitignore`. `npm run check` finds copies of the logo file outside `deck/brand/` before you commit. If `deck/brand/` or exports were committed anyway, the CI only reports it after the push.
 
-Weitere Varianten:
+### Animation
 
-- Ohne Sprechernotizen bauen, etwa für eine öffentliche Seite: `npx slidev build deck/slides.md --without-notes`
-- Unter einem Unterpfad wie bei GitHub Pages: `npx slidev build deck/slides.md --base /slidev-template-hs-hof/`
-- PDF mit einem installierten Chrome statt des heruntergeladenen Chromium: `npx slidev export deck/slides.md --executable-path "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"`
+On title and closing slides, the emblem moves as in the header of the university's website. In the corner of content slides, in the overview and in exports it stands still, and so it does on devices with the setting "Reduce motion". To turn the motion off, add this to the headmatter of `slides.md`:
 
-Ein Build enthält standardmäßig die Sprechernotizen und, falls lokal vorhanden, das Logo. Vor einer Veröffentlichung des Builds, etwa auf GitHub Pages, deshalb die offene Logo-Freigabe beachten. Die Lizenz des Themes und die Lizenzhinweise für Schriften, Icons und übernommenen Code legt der Build unter `lizenzen/` ab.
-
-## Die Prüfung
-
-`npm run check` führt `bin/check.mjs` aus. Es braucht keinen Browser und bricht bei Fehlern mit Exit-Code 1 ab.
-
-| Regel | Prüft |
-|---|---|
-| `theme-missing` | ein Theme-Pfad wie `./node_modules/slidev-theme-hs-hof` führt zu einem installierten Theme; Slidev selbst baut sonst ohne Fehler, aber ohne Layouts |
-| `sanctioned-layout` | nur Layouts des Themes oder eigene Layouts im Ordner `layouts/` des Foliensatzes |
-| `invalid-option` | gültige Werte für `color`, `side`, `fit`, `leftIsGood` und die Farbe von `Card` |
-| `no-raw-html` | kein rohes HTML, nur Markdown und Komponenten (erlaubt sind `sub`, `sup` und `kbd`) |
-| `unknown-component` | nur Komponenten, die es gibt (Theme, Slidev, eigener Ordner `components/`) |
-| `no-hardcoded-color` | keine Farbwerte in Attributen, Frontmatter und Mermaid-Diagrammen |
-| `no-style-override` | `style` nur für Abstände und Größen, keine Farbklassen, auch nicht in der Frontmatter oder in MDC-Attributen wie `{.text-red-500}` |
-| `unknown-icon` | Icons gibt es in Lucide, und `icon` ist als vollständige Klasse geschrieben, etwa `i-lucide-pencil` |
-| `heading-single-line` | kein erzwungener Zeilenumbruch im Titel |
-| `image-alt` | Alternativtext für Bilder und Diagramme |
-| `resources-path`, `resources-missing` | Pfade unter `/resources/…` gibt es, und sie stehen nicht in Markdown-Bildern, die den Build abbrechen würden |
-
-Als Hinweis, ohne abzubrechen, meldet sie zu lange Titel, Listen mit mehr als fünf Punkten (in `compare`, `content-image` und `goodbad` mehr als vier) oder Unterpunkten, Codeblöcke ab 13 Zeilen, Codezeilen mit mehr als 80 Zeichen (in einer Spalte von `compare`, `content-image` und `goodbad` mehr als 40), Tabellen ab acht Zeilen, Tortendiagramme mit mehr als vier Segmenten, eine Agenda ohne Kapitel und Kontaktzeilen ohne Leerzeile dazwischen. Mit `--self`, wie in diesem Repository, kommen hinzu: alle verwendeten Farb-Tokens sind definiert, Farbwerte stehen nur in `styles/theme.css`, `setup/mermaid.ts` und `setup/shiki.ts`, jedes Layout hat eine Demo-Folie mit vollständigem Hinweisblock, die Herkunft einer lokalen Logodatei ist dokumentiert, und außerhalb von `deck/brand/` liegt keine Kopie der Logodatei.
-
-## Aufbau
-
-```text
-layouts/              Layouts des Themes
-components/           Komponenten wie Agenda, Card, CardGrid, Figure, QuizTime
-global/, global-top.vue
-                      Logo in der Ecke und Fußzeile mit Kapitel und Seitenzahl
-styles/               Farben (theme.css), Schriften, Typografie, Code, Tabellen
-setup/                Farben für Mermaid und Code, Markdown-Vorverarbeitung, Kapitelressourcen
-composables/, utils/  gemeinsame Logik
-assets/               Schriften mit Lizenztexten, Logo-Platzhalter
-bin/check.mjs         die Prüfung
-deck/                 Beispielfoliensatz
-  slides.md           Titel, Agenda, Einbindung der Kapitel, Abschluss
-  chapter/NN-name/    NN-name.md und bei Bedarf resources/
-  brand/              lokales Logo, nicht im Repository
-docs/                 Quellen und Rechte, Logo-Herkunft, Vorschau
-scripts/              Logo lokal aus dem Flyer erzeugen, Vorschaubild erneuern
+```yaml
+themeConfig:
+  logoAnimation: false
 ```
 
-## Folien schreiben
+The theme recognises the emblem in the SVG file automatically and then crops an empty margin around the logo. If it does not recognise it, for example in PNG and WebP files, it shows the file unchanged.
 
-Die Regeln für Layouts, Komponenten und Gestaltung stehen in [AUTHORING.md](AUTHORING.md). Das Wichtigste:
+## Commands
 
-- Eine Folie beginnt mit `---` und einer Frontmatter mit `layout:`. Am einfachsten kopiert man die passende Demo-Folie aus `deck/slides.md` oder `deck/chapter/`.
-- Jedes Kapitel ist ein Ordner `deck/chapter/NN-name/` mit `NN-name.md` und bei Bedarf einem Ordner `resources/`. Die Kapiteldatei beginnt mit einer `section`-Folie und wird in `deck/slides.md` mit `src:` eingebunden.
-- Dateien aus `resources/` sind für Layouts und Komponenten unter `/resources/NN-name/datei` erreichbar, zum Beispiel `<Figure src="/resources/02-prozesse/bestellprozess.svg" alt="…"></Figure>`. Ein Markdown-Bild mit diesem Pfad bricht den Build ab.
-- Die erste Demo-Folie jedes Layouts hat oben einen Hinweisblock mit PFLICHT, OPTIONAL, GRENZE und VERWENDUNG. Sprechernotizen stehen im letzten Kommentar einer Folie.
+| Command | Result |
+|---|---|
+| `npm run dev` | preview with live updates; `o` opens the overview, the presenter mode is at http://localhost:3030/presenter/ |
+| `npm run check` | check of the slide sources and the theme, see below |
+| `npm run build` | static website in `deck/dist` |
+| `npm run export` | `slides.pdf`, one page per slide in its final state |
+| `npm run export:clicks` | `slides-clicks.pdf`, one page per click step |
+| `npm run preview` | every slide as PNG in `.slidev/preview/`; a single one with `npm run preview -- --range 5` |
+| `npm run preview:image` | renews `docs/preview.png` from slides 1, 3, 6 and 19; moves `deck/brand/` aside for a moment, so that the picture shows the placeholder |
 
-## In einem anderen Repository verwenden
+More options:
 
-Dieses Repository ist zugleich das npm-Paket `slidev-theme-hs-hof`. Ein Foliensatz in einem anderen Repository, etwa dem der Lehrveranstaltung, bindet es als Abhängigkeit ein. Wann und wie das Repository der Lehrveranstaltung umgestellt wird, ist noch abzustimmen.
+- Build without speaker notes, for example for a public page: `npx slidev build deck/slides.md --without-notes`
+- Build for a sub-path, as on GitHub Pages: `npx slidev build deck/slides.md --base /slidev-template-hs-hof/`
+- PDF with an installed Chrome instead of the downloaded Chromium: `npx slidev export deck/slides.md --executable-path "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"`
 
-**1. Vorbereiten.** Hat das Repository noch keine `package.json`, zuerst `npm init -y` ausführen. Dann Skripte und die Freigabe für das Installationsskript von `playwright-chromium` eintragen; die Freigabe muss vor der Installation stehen, sonst lädt npm 12 kein Chromium:
+By default, a build contains the speaker notes and, if it exists locally, the logo. Before you publish a build, for example on GitHub Pages, remember that the logo is not approved yet. The build puts the licence of the theme and the licence notices for fonts, icons and adopted code into `licenses/`.
+
+## The check
+
+`npm run check` runs `bin/check.mjs`. It needs no browser and stops with exit code 1 if there are errors.
+
+| Rule | Checks |
+|---|---|
+| `theme-missing` | a theme path such as `./node_modules/slidev-theme-hs-hof` leads to an installed theme; otherwise Slidev itself builds without errors, but without layouts |
+| `sanctioned-layout` | only layouts of the theme or your own layouts in the deck's `layouts/` folder |
+| `invalid-option` | valid values for `color`, `side`, `fit`, `leftIsGood` and the colour of `Card` |
+| `no-raw-html` | no raw HTML, only Markdown and components (`sub`, `sup` and `kbd` are allowed) |
+| `unknown-component` | only components that exist (theme, Slidev, your own `components/` folder) |
+| `no-hardcoded-color` | no colour values in attributes, frontmatter and Mermaid diagrams |
+| `no-style-override` | `style` only for spacing and size, no colour classes, not even in the frontmatter or in MDC attributes such as `{.text-red-500}` |
+| `unknown-icon` | icons exist in Lucide, and `icon` is written as a full class, for example `i-lucide-pencil` |
+| `heading-single-line` | no forced line break in the title |
+| `image-alt` | alternative text for images and diagrams |
+| `resources-path`, `resources-missing` | paths under `/resources/…` exist, and they are not in Markdown images, which would break the build |
+
+It reports the following as hints, without failing: titles that are too long, lists with more than five items (more than four in `compare`, `content-image` and `goodbad`) or nested items, code blocks from 13 lines on, lines of code with more than 80 characters (more than 40 in a column of `compare`, `content-image` and `goodbad`), tables from eight rows on, pie charts with more than four slices, an agenda without chapters, and contact lines without a blank line between them. With `--self`, as in this repository, it also checks that all colour tokens in use are defined, that colour values are only in `styles/theme.css`, `setup/mermaid.ts` and `setup/shiki.ts`, that every layout has a demo slide with a complete hint block, that the provenance of a local logo file is documented, and that there is no copy of the logo file outside `deck/brand/`.
+
+## Structure
+
+```text
+layouts/              layouts of the theme
+components/           components such as Agenda, Card, CardGrid, Figure, QuizTime
+global/, global-top.vue
+                      logo in the corner, footer with chapter and page number
+styles/               colours (theme.css), fonts, typography, code, tables
+setup/                colours for Mermaid and code, Markdown preprocessing, chapter resources
+composables/, utils/  shared logic
+assets/               fonts with licence texts, logo placeholder
+bin/check.mjs         the check
+deck/                 example deck
+  slides.md           title, agenda, imports of the chapters, closing
+  chapter/NN-name/    NN-name.md and, if needed, resources/
+  brand/              local logo, not in the repository
+docs/                 sources and rights, logo provenance, preview picture
+scripts/              create the logo locally from the flyer, renew the preview picture
+```
+
+## Write slides
+
+The rules for layouts, components and design are in [AUTHORING.md](AUTHORING.md). The most important points:
+
+- A slide starts with `---` and a frontmatter block with `layout:`. The easiest way is to copy the matching demo slide from `deck/slides.md` or `deck/chapter/`.
+- Every chapter is a folder `deck/chapter/NN-name/` with `NN-name.md` and, if needed, a folder `resources/`. The chapter file starts with a `section` slide and is included in `deck/slides.md` with `src:`.
+- Layouts and components reach files from `resources/` at `/resources/NN-name/file`, for example `<Figure src="/resources/02-processes/order-process.svg" alt="…"></Figure>`. A Markdown image with this path breaks the build.
+- The first demo slide of each layout has a hint block at the top with REQUIRED, OPTIONAL, LIMIT and USE. Speaker notes are in the last comment of a slide.
+
+## Use it in another repository
+
+This repository is also the npm package `slidev-theme-hs-hof`. A deck in another repository, for example that of the course, includes it as a dependency. When and how the repository of the course will switch to it is still to be agreed.
+
+**1. Prepare.** If the repository has no `package.json` yet, run `npm init -y` first. Then add the scripts and the approval for the install script of `playwright-chromium`; the approval must be there before the installation, otherwise npm 12 does not download Chromium:
 
 ```json
 "scripts": {
@@ -116,9 +134,9 @@ Dieses Repository ist zugleich das npm-Paket `slidev-theme-hs-hof`. Ein Foliensa
   "prebuild": "npm run check",
   "build": "slidev build slides.md",
   "preexport": "npm run check",
-  "export": "slidev export slides.md --output folien.pdf",
-  "prevorschau": "npm run check",
-  "vorschau": "slidev export slides.md --format png --output .slidev/vorschau",
+  "export": "slidev export slides.md --output slides.pdf",
+  "prepreview": "npm run check",
+  "preview": "slidev export slides.md --format png --output .slidev/preview",
   "check": "hof-slides-check slides.md"
 },
 "allowScripts": {
@@ -127,9 +145,9 @@ Dieses Repository ist zugleich das npm-Paket `slidev-theme-hs-hof`. Ein Foliensa
 }
 ```
 
-`prebuild`, `preexport` und `prevorschau` prüfen vor jedem Build und Export. Fehlt das Theme, fehlt auch `hof-slides-check`, und der Befehl bricht ab, statt mit fehlenden Layouts weiterzulaufen. Einen falschen Theme-Pfad in der `slides.md` meldet die Prüfung ebenfalls.
+`prebuild`, `preexport` and `prepreview` run the check before every build and export. If the theme is missing, `hof-slides-check` is missing too, and the command stops instead of going on without layouts. The check also reports a wrong theme path in `slides.md`.
 
-Mit pnpm statt npm gehört die Freigabe vor der Installation in eine Datei `pnpm-workspace.yaml` neben der `package.json`; `allowScripts` gilt dort nicht:
+With pnpm instead of npm, the approval must be in a file `pnpm-workspace.yaml` next to `package.json` before the installation; `allowScripts` does not apply there:
 
 ```yaml
 allowBuilds:
@@ -137,43 +155,43 @@ allowBuilds:
   fsevents: false
 ```
 
-Fehlt sie, bricht pnpm die Installation mit `ERR_PNPM_IGNORED_BUILDS` ab. Dann `pnpm approve-builds playwright-chromium` ausführen; das trägt die Freigabe nach und lädt Chromium. In den Befehlen unten steht dann `pnpm add` an Stelle von `npm install`. Mit pnpm 12.16 geprüft ist Weg B.
+Without it, pnpm stops the installation with `ERR_PNPM_IGNORED_BUILDS`. In that case, run `pnpm approve-builds playwright-chromium`; this adds the approval and downloads Chromium. In the commands below, use `pnpm add` instead of `npm install`. Option B was tested with pnpm 12.30.
 
-**2. Installieren**, auf einem der beiden Wege:
+**2. Install**, in one of two ways:
 
-- **Weg A, Git-Tag.** Setzt einen Tag in diesem Repository voraus, zum Beispiel `v0.1.0`:
-
-  ```bash
-  npm install -D -E @slidev/cli@53.1.0 playwright-chromium@1.64.1 github:Hafflgav/slidev-template-hs-hof#v0.1.0
-  ```
-
-  Ab npm 12 sind Git-Abhängigkeiten gesperrt. Dort `--allow-git=all` anhängen oder `allow-git=all` in die `.npmrc` des Projekts schreiben.
-
-- **Weg B, Paketdatei.** Braucht keine Freigabe für Git-Abhängigkeiten; geprüft mit npm 10 bis 12 und pnpm 12. Im Template-Repository `npm pack` ausführen; das erzeugt `slidev-theme-hs-hof-<version>.tgz`, etwa `slidev-theme-hs-hof-0.1.0.tgz`. Diese Datei in den Ordner `vendor/` des anderen Repositorys kopieren und dort installieren, `<version>` durch die Version im Dateinamen ersetzt:
+- **Option A, Git tag.** Requires a tag in this repository, for example `v0.2.0`:
 
   ```bash
-  npm install -D -E @slidev/cli@53.1.0 playwright-chromium@1.64.1 ./vendor/slidev-theme-hs-hof-<version>.tgz
+  npm install -D -E @slidev/cli@53.5.2 playwright-chromium@1.66.1 github:Hafflgav/slidev-template-hs-hof#v0.2.0
   ```
 
-  Die `.tgz`-Datei wird mit eingecheckt.
+  From npm 12 on, Git dependencies are blocked. In that case, append `--allow-git=all` or write `allow-git=all` into the project's `.npmrc`.
 
-**3. Einrichten.** Die Kopfzeilen der `slides.md`:
+- **Option B, package file.** Needs no approval for Git dependencies; tested with npm 10 to 12 and pnpm 12. Run `npm pack` in the template repository; this creates `slidev-theme-hs-hof-<version>.tgz`, for example `slidev-theme-hs-hof-0.2.0.tgz`. Copy this file into the folder `vendor/` of the other repository and install it there, replacing `<version>` with the version in the file name:
+
+  ```bash
+  npm install -D -E @slidev/cli@53.5.2 playwright-chromium@1.66.1 ./vendor/slidev-theme-hs-hof-<version>.tgz
+  ```
+
+  Commit the `.tgz` file as well.
+
+**3. Set up.** The headmatter of `slides.md`:
 
 ```yaml
 ---
 theme: ./node_modules/slidev-theme-hs-hof
 lang: de
 themeConfig:
-  course: Name der Lehrveranstaltung
+  course: Name of the course
 layout: cover
 ---
 ```
 
-Die Kopfzeilen für einen englischen Foliensatz stehen in [AUTHORING.md](AUTHORING.md#sprache).
+The headmatter for an English deck is described in [AUTHORING.md](AUTHORING.md#language).
 
-Der Pfad statt des Kurznamens `hs-hof` ist Absicht: Fehlt das Paket, bietet Slidev dann nicht an, ein gleichnamiges Paket aus dem öffentlichen npm-Register zu installieren, das jemand anderes veröffentlicht haben könnte. Der Pfad gilt relativ zur `slides.md`. Liegt sie in einem Unterordner, etwa `folien/slides.md`, heißt er `../node_modules/slidev-theme-hs-hof`, und die Skripte nennen `folien/slides.md`.
+The path instead of the short name `hs-hof` is deliberate: if the package is missing, Slidev then does not offer to install a package of the same name from the public npm registry, which someone else could have published. The path is relative to `slides.md`. If that file is in a subfolder, for example `slides/slides.md`, the path is `../node_modules/slidev-theme-hs-hof`, and the scripts refer to `slides/slides.md`.
 
-Dazu eine `.gitignore`. Die `.gitignore` des Templates nicht kopieren, weil sie `*.tgz` ausschließt:
+Add a `.gitignore` as well. Do not copy the one of the template, because it excludes `*.tgz`:
 
 ```text
 node_modules/
@@ -182,33 +200,34 @@ dist/
 brand/
 *-export/
 *-export.*
-folien*.pdf
+slides*.pdf
 ```
 
-**4. Logo.** Wie unter [Logo einrichten](#logo-einrichten) beschrieben anfordern oder erzeugen und als `brand/logo.svg` neben die `slides.md` legen. Das Skript `scripts/logo-aus-flyer.sh` gehört nicht zum Paket: Es in einem Klon dieses Repositorys ausführen und die erzeugte `deck/brand/logo.svg` hinüberkopieren. In einer CI erkennt `test -z "$(git ls-files '*brand/*')"`, wenn das Logo doch eingecheckt wurde, auch in einem Unterordner.
+**4. Logo.** Request, download or create it as described in [Set up the logo](#set-up-the-logo) and save it as `brand/logo.svg` next to `slides.md`. The script `scripts/logo-from-flyer.sh` is not part of the package: run it in a clone of this repository and copy the resulting `deck/brand/logo.svg` over. In a CI, `test -z "$(git ls-files '*brand/*')"` detects a logo that was committed anyway, also in a subfolder.
 
-**5. Weiteres.**
+**5. More.**
 
-- Vorlagen: Die Demo-Folien liegen unter `node_modules/slidev-theme-hs-hof/deck/`.
-- Claude Code: `@node_modules/slidev-theme-hs-hof/AUTHORING.md` in die `CLAUDE.md` schreiben, dann gelten die Regeln der installierten Theme-Version.
+- Templates: the demo slides are in `node_modules/slidev-theme-hs-hof/deck/`.
+- Claude Code: write `@node_modules/slidev-theme-hs-hof/AUTHORING.md` into `CLAUDE.md`, and the rules of the installed theme version apply.
 
-**Aktualisieren.** Bei Weg A den Tag im Befehl ändern und ihn erneut ausführen. Bei Weg B vor jedem `npm pack` die Version des Templates erhöhen und nie eine `.tgz` durch eine andere mit gleichem Namen ersetzen. `npm version patch` erhöht die Version, braucht dafür einen sauberen Arbeitsstand und legt einen Commit und einen Tag an. Dann im anderen Repository `npm install -D -E ./vendor/slidev-theme-hs-hof-<neue Version>.tgz` ausführen und die alte Datei löschen. In beiden Fällen danach `npm run check` und `npm run build` ausführen und `package.json`, die Lockdatei (`package-lock.json` oder `pnpm-lock.yaml`) und gegebenenfalls `vendor/` zusammen einchecken.
+**Update.** With option A, change the tag in the command and run it again. With option B, raise the version of the template before every `npm pack`, and never replace a `.tgz` with a different one of the same name. `npm version patch` raises the version; it needs a clean working tree and creates a commit and a tag. Then run `npm install -D -E ./vendor/slidev-theme-hs-hof-<new version>.tgz` in the other repository and delete the old file. In both cases, run `npm run check` and `npm run build` afterwards, and commit `package.json`, the lockfile (`package-lock.json` or `pnpm-lock.yaml`) and, if you use it, `vendor/` together.
 
-## Gestaltung
+## Design
 
-Die Gestaltung folgt der Website der Hochschule, weil keine öffentliche Gestaltungsrichtlinie zu finden war: weißer Grund, schwarze Schrift, Sora für Überschriften, Source Sans 3 für Text, eckige Farbflächen in Blau, Rot, Gelb und Grün ohne Schatten und als wiederkehrendes Motiv Flächen, die sich multiplizierend überlagern. Welche Werte von wo stammen und was angepasst wurde, steht in [docs/quellen.md](docs/quellen.md). Liegt eine offizielle Richtlinie vor, wird das Template damit abgeglichen.
+The design follows the university's website, because no public design guideline could be found: white background, black text, Sora for headings, Source Sans 3 for text, angular areas in blue, red, yellow and green without shadows and, as a recurring motif, areas that overlap with multiply. [docs/sources.md](docs/sources.md) lists where each value comes from and what was adapted. As soon as there is an official guideline, the template will be compared with it.
 
-## Fehlerbehebung
+## Troubleshooting
 
-- **Fehler beim Start oder Warnung `EBADENGINE`:** Node.js 22.22 oder neuer installieren.
-- **PDF- oder PNG-Export meldet „Executable doesn't exist“:** `npx playwright install chromium` ausführen oder mit `--executable-path` ein installiertes Chrome nutzen.
-- **Platzhalter statt Logo:** `brand/logo.svg` fehlt im Ordner des Foliensatzes, siehe [Logo einrichten](#logo-einrichten).
-- **Slidev fragt, ob es `slidev-theme-hs-hof` installieren soll:** ablehnen. Das Paket steht nicht im npm-Register; stattdessen die Installation oben wiederholen.
-- **`npm audit` meldet Schwachstellen:** Sie stammen aus Abhängigkeiten von Slidev selbst. `npm audit fix --force` nicht ausführen; es stuft Slidev unter die unterstützte Version herab, und das Theme startet dann nicht mehr.
-- **„(global)“ in der Startmeldung von Slidev:** normal, weil der Beispielfoliensatz im Unterordner `deck/` liegt.
-- **`ERR_PNPM_IGNORED_BUILDS` bei der Installation mit pnpm:** Die Freigabe in `pnpm-workspace.yaml` fehlt, siehe [In einem anderen Repository verwenden](#in-einem-anderen-repository-verwenden).
-- **Icon fehlt:** Lucide-Klassen wie `i-lucide-pencil` vollständig ausschreiben. Aus Variablen zusammengesetzte Namen erzeugt UnoCSS nicht. Namen, die es in Lucide nicht gibt, meldet `npm run check`.
+- **Error at the start or warning `EBADENGINE`:** install Node.js 22.22 or newer.
+- **The PDF or PNG export reports "Executable doesn't exist":** run `npx playwright install chromium` or use an installed Chrome with `--executable-path`.
+- **Placeholder instead of the logo:** `brand/logo.svg` is missing in the deck's folder, see [Set up the logo](#set-up-the-logo).
+- **The logo does not move:** "Reduce motion" is switched on in the operating system (on Windows, the animation effects are off), or the logo file is not an SVG with the emblem of four colour blocks, see [Animation](#animation).
+- **Slidev asks whether it should install `slidev-theme-hs-hof`:** decline. The package is not in the npm registry; repeat the installation above instead.
+- **`npm audit` reports vulnerabilities:** they come from dependencies of Slidev itself. Do not run `npm audit fix --force`; it downgrades Slidev below the supported version, and the theme no longer starts.
+- **"(global)" in Slidev's start message:** normal, because the example deck is in the subfolder `deck/`.
+- **`ERR_PNPM_IGNORED_BUILDS` during the installation with pnpm:** the approval in `pnpm-workspace.yaml` is missing, see [Use it in another repository](#use-it-in-another-repository).
+- **An icon is missing:** write Lucide classes such as `i-lucide-pencil` in full. UnoCSS does not generate names that are put together from variables. `npm run check` reports names that do not exist in Lucide.
 
-## Lizenz
+## Licence
 
-Code, Konfiguration und Dokumentation dieses Repositorys stehen unter der [MIT-Lizenz](LICENSE). Sie räumt keine Rechte an Name, Logo, Claim oder anderen Kennzeichen der Hochschule Hof ein; das Logo ist ohnehin nicht im Repository enthalten, siehe [docs/quellen.md](docs/quellen.md). Die Schriften stehen unter der SIL Open Font License. Übernommene Teile Dritter und die Lizenzen der Schriften und Icons stehen in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Code, configuration and documentation of this repository are under the [MIT licence](LICENSE). It grants no rights to the name, logo, slogan or other marks of Hochschule Hof; the logo is not in the repository anyway, see [docs/sources.md](docs/sources.md). The fonts are under the SIL Open Font License. Parts adopted from third parties and the licences of the fonts and icons are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

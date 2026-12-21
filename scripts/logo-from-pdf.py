@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-# Kopiert die <path>-Elemente des Logos Byte für Byte aus einer mit pdftocairo
-# erzeugten Seiten-SVG in eine eigene SVG-Datei. Pfaddaten werden weder
-# verändert noch neu gezeichnet; neu sind nur das Wurzelelement und die viewBox.
-# Aufruf: logo-aus-pdf.py <seite.svg> <ziel.svg> <x0> <y0> <x1> <y1> <anzahl> "<kommentar>"
+# Copies the <path> elements of the logo byte for byte from a page SVG created
+# with pdftocairo into an SVG file of their own. Path data is neither changed nor
+# redrawn; only the root element and the viewBox are new.
+# Usage: logo-from-pdf.py <page.svg> <target.svg> <x0> <y0> <x1> <y1> <count> "<comment>"
 import re
 import sys
 
@@ -39,7 +39,7 @@ def extents(d):
         elif c == 'Z':
             i += 1
         else:
-            raise ValueError('unerwartetes Token ' + c)
+            raise ValueError('unexpected token ' + c)
     return min(xs), min(ys), max(xs), max(ys)
 
 
@@ -50,12 +50,12 @@ for m in PATH.finditer(page):
     if ex[0] >= x0 and ex[1] >= y0 and ex[2] <= x1 and ex[3] <= y1:
         selected.append((m.start(), m.end(), tag, ex))
 
-assert len(selected) == expected, f'{len(selected)} statt {expected} Pfade gefunden'
-# Die Pfade müssen im Original direkt aufeinander folgen.
+assert len(selected) == expected, f'found {len(selected)} paths instead of {expected}'
+# The paths must follow each other directly in the original.
 for (_, a1, _, _), (b0, _, _, _) in zip(selected, selected[1:]):
-    assert page[a1:b0].strip() == '', 'Pfade folgen nicht direkt aufeinander'
+    assert page[a1:b0].strip() == '', 'paths do not follow each other directly'
 for _, _, tag, _ in selected:
-    assert 'transform=' not in tag and 'clip-path=' not in tag, 'Pfad mit Transformation'
+    assert 'transform=' not in tag and 'clip-path=' not in tag, 'path with a transformation'
 
 xmin = min(e[3][0] for e in selected)
 ymin = min(e[3][1] for e in selected)

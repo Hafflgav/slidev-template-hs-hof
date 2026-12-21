@@ -8,13 +8,13 @@ const { go } = useNav()
 const { chapters } = useChapters()
 const labels = useLabels()
 
-// Bis sechs Kapitel als Kacheln wie auf der Startseite, sonst als Liste.
+// Up to six chapters appear as tiles as on the website's home page, more as a list.
 const asTiles = computed(() => chapters.value.length <= 6)
-// Die Liste liest sich spaltenweise von oben nach unten.
+// The list reads column by column, from top to bottom.
 const rows = computed(() => Math.ceil(chapters.value.length / 2))
 
 function jump(event: MouseEvent, no: number) {
-  // Ein fokussierter Button würde sonst die Pfeiltasten abfangen.
+  // A focused button would otherwise catch the arrow keys.
   ;(event.currentTarget as HTMLElement).blur()
   go(no)
 }
