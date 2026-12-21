@@ -117,7 +117,7 @@ firstname.lastname@hof-university.de
 - **Diagrams** must still be readable in the PNG: labels of about 14 px or more on the slide. Wide diagrams get a slide of their own with the layout `diagram`. Pie charts have at most four slices, because the theme only has four colours for them. Exports from tools keep the font of the tool, usually Arial.
 - **Your own SVG graphics** do not load the fonts of the slide when they are used as images. Convert labels to paths before the export or, like the graphics in the template, use Arial.
 - **Icons** come from Lucide and are written as a full class, for example `i-lucide-pencil`. `npm run check` reports names that do not exist.
-- **Logo:** never change, recolour or redraw it. The theme places it itself and only on white.
+- **Logo:** never change, recolour or redraw it. The theme places it itself and only on white. On title and closing slides it moves as on the website; `logoAnimation: false` under `themeConfig` turns that off.
 
 ## Files and paths
 

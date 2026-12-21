@@ -25,7 +25,7 @@ withDefaults(defineProps<{
       <div class="closing__square hof-plane hof-color-red hof-multiply" aria-hidden="true" />
     </div>
 
-    <HofLogo class="closing__logo" />
+    <HofLogo class="closing__logo" animated />
     <div class="closing__text hof-prose">
       <p v-if="kicker" class="hof-kicker">{{ kicker }}</p>
       <slot />

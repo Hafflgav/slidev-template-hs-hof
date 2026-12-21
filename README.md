@@ -42,6 +42,17 @@ Options 2 and 3 are not approved: slides, PDFs and builds that students receive 
 
 Do not commit the logo file. `deck/brand/` is in `.gitignore`. `npm run check` finds copies of the logo file outside `deck/brand/` before you commit. If `deck/brand/` or exports were committed anyway, the CI only reports it after the push.
 
+### Animation
+
+On title and closing slides, the emblem moves as in the header of the university's website. In the corner of content slides, in the overview and in exports it stands still, and so it does on devices with the setting "Reduce motion". To turn the motion off, add this to the headmatter of `slides.md`:
+
+```yaml
+themeConfig:
+  logoAnimation: false
+```
+
+The theme recognises the emblem in the SVG file automatically and then crops an empty margin around the logo. If it does not recognise it, for example in PNG and WebP files, it shows the file unchanged.
+
 ## Commands
 
 | Command | Result |
@@ -210,6 +221,7 @@ The design follows the university's website, because no public design guideline 
 - **Error at the start or warning `EBADENGINE`:** install Node.js 22.22 or newer.
 - **The PDF or PNG export reports "Executable doesn't exist":** run `npx playwright install chromium` or use an installed Chrome with `--executable-path`.
 - **Placeholder instead of the logo:** `brand/logo.svg` is missing in the deck's folder, see [Set up the logo](#set-up-the-logo).
+- **The logo does not move:** "Reduce motion" is switched on in the operating system (on Windows, the animation effects are off), or the logo file is not an SVG with the emblem of four colour blocks, see [Animation](#animation).
 - **Slidev asks whether it should install `slidev-theme-hs-hof`:** decline. The package is not in the npm registry; repeat the installation above instead.
 - **`npm audit` reports vulnerabilities:** they come from dependencies of Slidev itself. Do not run `npm audit fix --force`; it downgrades Slidev below the supported version, and the theme no longer starts.
 - **"(global)" in Slidev's start message:** normal, because the example deck is in the subfolder `deck/`.

@@ -6,7 +6,7 @@ As of 21 December 2026. This document records where the design, the logo and the
 
 - The template is **unofficial**. Hochschule Hof (Hof University of Applied Sciences) has neither commissioned nor approved it.
 - No public design guideline of the university could be found. The design therefore follows the **website www.hof-university.de**, measured from its stylesheet and rendering.
-- The **logo is not in the repository**. No permission to pass on the logo file in a public repository was found. The theme shows a logo stored locally, otherwise a placeholder.
+- The **logo is not in the repository**. No permission to pass on the logo file in a public repository was found. The theme shows a logo stored locally, otherwise a placeholder. On title and closing slides, it moves the emblem like the website does.
 - Code, configuration and documentation are under the **MIT licence** (`LICENSE`). The name, logo, slogan and other marks of the university are excluded.
 - The fonts Sora and Source Sans 3 are under the SIL Open Font License 1.1 and are included in the theme.
 - Parts of the theme mechanics and of the check rules were taken from the Miragon Slidev Deck Template and the Miragon Brand Toolbox (MIT licence, see `THIRD_PARTY_NOTICES.md`). None of their design was adopted.
@@ -117,7 +117,7 @@ Areas behind a login (intranet, Moodle, Nextcloud, the website's login) were not
 
 | Source | Form | Remark |
 |---|---|---|
-| Header of the website: `logo-de.gif`, `logo-en.gif` | GIF, 690 × 388, animated (56 frames) | the only logo file embedded in the pages, too coarse for slides and animated |
+| Header of the website: `logo-de.gif`, `logo-en.gif` | GIF, 690 × 388, animated (56 frames) | the only logo file embedded in the pages, too coarse for slides; model for the animation |
 | Favicons of the website | emblem only, as raster and as vector | |
 | Flyers of the communications team (InDesign PDFs, 2026) | vector | usable as a local file through `scripts/logo-from-flyer.sh` |
 | University agreement (Hochschulvertrag, PDF) | raster, 3322 × 1500 | muted colour version |
@@ -140,9 +140,23 @@ The source, checksums and retrieval date of both files are in `docs/logo-provena
 - Minimum size: not known. The template shows the logo 92 px wide on content slides and 170 px wide on title and closing slides, at a slide width of 980 px.
 - The logo only stands on white. An approved version for coloured or dark areas is missing.
 
+### Animation
+
+The logo in the header of the website is animated. The university describes this in campuls of 15 March 2021: "Im animierten Hochschullogo verändern sich die Größenverhältnisse der Farben dynamisch." ("In the animated university logo, the proportions of the colours change dynamically.") Measured on 21 December 2026 from the 56 frames of `logo-de.gif` (100 ms each, one loop takes 5.6 s):
+
+- The wordmark and the black square stand still. In both columns of the emblem, the two colour blocks swap places, on the left in each of the four moves, on the right in every second one. On the left, they also swap their heights in every second move.
+- A move takes 1.4 s, about 0.6 s of it motion and 0.8 s rest. The motion corresponds to `cubic-bezier(.3, 0, .1, 1)`; the mean deviation from the measured positions is just over 1% of the distance.
+
+The template adopts the sequence, timing and easing (`utils/logoMotion.ts`). It reads shapes and colours from the local logo file at runtime; the repository contains none of them. Differences:
+
+- The loop starts at rest, so that the slide shows the original first.
+- The logo only moves on title and closing slides. In the corner of content slides it stands still, because constant motion next to the text is distracting.
+- Exports, the overview and devices with the setting "Reduce motion" show the logo without motion.
+
 ### Implementation in the template
 
-- `components/HofLogo.vue` loads `brand/logo.svg` (also `.png` or `.webp`) from the deck's folder. Without the file, a dashed placeholder appears.
+- `components/HofLogo.vue` shows `brand/logo.svg` (also `.png` or `.webp`) from the deck's folder. Without the file, a dashed placeholder appears.
+- `composables/useLogo.ts` recognises the emblem by two columns of two flush blocks each. It then crops the empty margin of the SVG file, because the layouts keep the clear space themselves, and creates the moving version. The file itself stays unchanged, and any other file appears as it is.
 - `.gitignore` excludes the folder `deck/brand/` and PDF and PNG exports; this alone prevents them from being committed. `npm run check` finds copies of the logo file outside `deck/brand/`, locally before the commit and in the CI. The CI reports committed files from `deck/brand/` and exports only after the push.
 - The npm package contains no logo, because `deck/brand` is not listed in `files`.
 - `docs/preview.png` shows the placeholder. `npm run preview:image` moves `deck/brand/` to `.slidev/` while it captures the slides and puts the folder back afterwards.
@@ -189,11 +203,12 @@ The website uses "Source Sans Pro" in version 18. Source Sans 3 is the successor
 4. The clear space of the logo is one emblem width.
 5. Source Sans 3 replaces Source Sans Pro.
 6. The logo in the corner, the footer with the page number and the layouts `interactive`, `mermaid` and `diagram` are slide elements without a model on the website.
-7. Syntax colours, the shading of inline code on coloured areas and the colours of Mermaid diagrams are derived from the university's colours.
+7. The emblem may move on slides the way it does on the website, because the university shows its logo like this itself.
+8. Syntax colours, the shading of inline code on coloured areas and the colours of Mermaid diagrams are derived from the university's colours.
 
 ## 7. Open points
 
-1. **Get approval for the logo.** Clarify in writing with the university's communications team whether the logo may be (a) shown on slides, (b) passed on as a file in a public repository and (c) kept in a repository under an open source licence. The answer must show who decides for the university.
+1. **Get approval for the logo.** Clarify in writing with the university's communications team whether the logo may be (a) shown on slides, (b) passed on as a file in a public repository, (c) kept in a repository under an open source licence and (d) animated on slides as on the website. The answer must show who decides for the university.
 2. **Request the style guide and the presentation template** and compare the template with them: logo versions, clear space, minimum size, binding colours, fonts.
 3. **Request approved logo files:** SVG or EPS with clear space, a version for dark and coloured areas, the binding colour version, if applicable the English wordmark.
 4. **Licence of the repository:** done on 10 November 2026. Code, configuration and documentation are under the MIT licence (`LICENSE`). The name, logo, slogan and other marks of the university are excluded, and the fonts stay under the OFL.
@@ -206,7 +221,7 @@ The website uses "Source Sans Pro" in version 18. Source Sans 3 is the successor
 
 ## List of sources
 
-Retrieved on 8 and 9 November 2026, the file from Wikimedia Commons on 21 December 2026.
+Retrieved on 8 and 9 November 2026, the animated logo and the file from Wikimedia Commons on 21 December 2026.
 
 - Website: https://www.hof-university.de/ and https://www.hof-university.com/
 - Pages measured: https://www.hof-university.de/hochschule.html, https://www.hof-university.de/studium.html, https://www.hof-university.de/studium/studiengaenge-und-weiterbildungs-programme/studiengaenge/informatik-bsc.html, https://www.hof-university.de/ueber-die-hochschule/fakultaeten/informatik.html, https://www.hof-university.de/hochschule/aktuelles/newsroom.html, https://www.hof-university.de/hochschule/aktuelles/veranstaltungen.html, https://www.hof-university.de/forschung-transfer.html, https://www.hof-university.de/international.html, https://www.hof-university.de/ueber-die-hochschule/fakultaeten/wirtschaftswissenschaften.html, https://www.hof-university.de/studium/services-fuer-studierende/bibliothek.html
@@ -224,6 +239,7 @@ Retrieved on 8 and 9 November 2026, the file from Wikimedia Commons on 21 Decemb
 - Earlier official SVG (archive copy): https://web.archive.org/web/20230611170427id_/https://inwa.hof-university.de/wp-content/uploads/2023/04/Logo-RGB_HG-Weiss_Hochschule-Hof-mit-Subline-und-Schutzraum.svg
 - Negative version (archive copy): https://web.archive.org/web/20250706183631id_/https://sso.hof-university.de/idp/images/Logo_Hochschule_Hof_weiss.png
 - PowerPoint template: entry in the Internet Archive of 31 May 2022, the file name starts with `csm_HH_PowerPoint_Mastervorlage_100122_Vorlesungs_Mastervorlage_3_`, search at https://web.archive.org/
+- Animated logo of the website: https://www.hof-university.de/_assets/16b51e6a515d27e786f8a220dbd1498c/Images/Logo/logo-de.gif
 - Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Logo_Hochschule_Hof.svg, licence https://creativecommons.org/licenses/by-sa/4.0/legalcode
 - GitHub terms of service: https://docs.github.com/en/site-policy/github-terms/github-terms-of-service
 - EU trade mark register (spot check): https://euipo.europa.eu/eSearch/

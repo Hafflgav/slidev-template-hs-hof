@@ -4,6 +4,8 @@
 
 - The repository is in English: documentation, code comments, messages of the check and the example deck
 - Renamed for this: builds put the licence texts into `licenses/` instead of `lizenzen/`; `docs/quellen.md` is now `docs/sources.md`, `docs/logo-herkunft.json` is `docs/logo-provenance.json`; the npm scripts `vorschau`, `vorschau:bild` and `export:klicks` are `preview`, `preview:image` and `export:clicks`
+- The emblem moves on title and closing slides as on the university's website and can be turned off with `logoAnimation: false`; in exports, in the overview and with reduced motion it stands still
+- An empty margin around the logo in an SVG file is cropped on the slides
 - Provenance of the logo file from Wikimedia Commons documented
 - Dependencies updated: Slidev 53.5.2, Lucide icons 1.2.168, Playwright 1.66.1, `actions/setup-node` 7.2.0
 - Because of the Slidev update, all open windows of a deck now follow each other, no longer only the presenter and audience windows; this can be changed in the navigation bar under "Change sync settings"

@@ -17,7 +17,7 @@ meta: Name of the lecturer · Department · Winter semester 2026/27
 REQUIRED: a heading with the title of the course.
 OPTIONAL: kicker, a paragraph as the subtitle, meta (lecturer, department, semester), image and imageAlt for a photo in place of the blue area.
 LIMIT: title at most two lines, subtitle one line.
-USE: always the first slide. The logo comes from brand/logo.svg in the deck's folder; without the file, a placeholder appears.
+USE: always the first slide. The logo comes from brand/logo.svg in the deck's folder; without the file, a placeholder appears. It moves as on the website; logoAnimation: false under themeConfig turns that off.
 -->
 
 # Slides for teaching at Hochschule Hof

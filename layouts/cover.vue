@@ -11,7 +11,7 @@ defineProps<{
 <template>
   <div class="hof-slide cover">
     <HofMotif :image="image" :image-alt="imageAlt" />
-    <HofLogo class="cover__logo" />
+    <HofLogo class="cover__logo" animated />
     <div class="cover__text hof-prose">
       <p v-if="kicker" class="hof-kicker">{{ kicker }}</p>
       <slot />
