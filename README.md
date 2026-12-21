@@ -19,8 +19,8 @@ npm run dev
 
 ## Requirements
 
-- Node.js 22.22 or newer and npm. Tested with Node.js 22.23, 24.22 and 26.13.
-- Chromium for the export as PDF or PNG. `npm ci` downloads it once through `playwright-chromium` (about 570 MB). If you do not export, set `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1` first.
+- Node.js 22.22 or newer and npm. Tested with Node.js 22.24, 24.24 and 26.15.
+- Chromium for the export as PDF or PNG. `npm ci` downloads it once through `playwright-chromium` (unpacked about 620 MB on macOS, 750 MB on Linux and 1.1 GB on Windows). If you do not export, set `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1` first.
 
 From npm 12 on, install scripts of dependencies are blocked. `allowScripts` in `package.json` allows the script of `playwright-chromium`. `fsevents` does not need its script, because it already ships the compiled file, and stays blocked.
 
@@ -137,14 +137,14 @@ allowBuilds:
   fsevents: false
 ```
 
-Without it, pnpm stops the installation with `ERR_PNPM_IGNORED_BUILDS`. In that case, run `pnpm approve-builds playwright-chromium`; this adds the approval and downloads Chromium. In the commands below, use `pnpm add` instead of `npm install`. Option B was tested with pnpm 12.16.
+Without it, pnpm stops the installation with `ERR_PNPM_IGNORED_BUILDS`. In that case, run `pnpm approve-builds playwright-chromium`; this adds the approval and downloads Chromium. In the commands below, use `pnpm add` instead of `npm install`. Option B was tested with pnpm 12.30.
 
 **2. Install**, in one of two ways:
 
 - **Option A, Git tag.** Requires a tag in this repository, for example `v0.1.0`:
 
   ```bash
-  npm install -D -E @slidev/cli@53.1.0 playwright-chromium@1.64.1 github:Hafflgav/slidev-template-hs-hof#v0.1.0
+  npm install -D -E @slidev/cli@53.5.2 playwright-chromium@1.66.1 github:Hafflgav/slidev-template-hs-hof#v0.1.0
   ```
 
   From npm 12 on, Git dependencies are blocked. In that case, append `--allow-git=all` or write `allow-git=all` into the project's `.npmrc`.
@@ -152,7 +152,7 @@ Without it, pnpm stops the installation with `ERR_PNPM_IGNORED_BUILDS`. In that 
 - **Option B, package file.** Needs no approval for Git dependencies; tested with npm 10 to 12 and pnpm 12. Run `npm pack` in the template repository; this creates `slidev-theme-hs-hof-<version>.tgz`, for example `slidev-theme-hs-hof-0.1.0.tgz`. Copy this file into the folder `vendor/` of the other repository and install it there, replacing `<version>` with the version in the file name:
 
   ```bash
-  npm install -D -E @slidev/cli@53.1.0 playwright-chromium@1.64.1 ./vendor/slidev-theme-hs-hof-<version>.tgz
+  npm install -D -E @slidev/cli@53.5.2 playwright-chromium@1.66.1 ./vendor/slidev-theme-hs-hof-<version>.tgz
   ```
 
   Commit the `.tgz` file as well.

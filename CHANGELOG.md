@@ -4,6 +4,8 @@
 
 - The repository is in English: documentation, code comments, messages of the check and the example deck
 - Renamed for this: builds put the licence texts into `licenses/` instead of `lizenzen/`; `docs/quellen.md` is now `docs/sources.md`, `docs/logo-herkunft.json` is `docs/logo-provenance.json`; the npm scripts `vorschau`, `vorschau:bild` and `export:klicks` are `preview`, `preview:image` and `export:clicks`
+- Dependencies updated: Slidev 53.5.2, Lucide icons 1.2.168, Playwright 1.66.1, `actions/setup-node` 7.2.0
+- Because of the Slidev update, all open windows of a deck now follow each other, no longer only the presenter and audience windows; this can be changed in the navigation bar under "Change sync settings"
 
 ## 0.1.0 (unreleased)
 
