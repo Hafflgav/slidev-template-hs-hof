@@ -119,17 +119,19 @@ Areas behind a login (intranet, Moodle, Nextcloud, the website's login) were not
 |---|---|---|
 | Header of the website: `logo-de.gif`, `logo-en.gif` | GIF, 690 × 388, animated (56 frames) | the only logo file embedded in the pages, too coarse for slides and animated |
 | Favicons of the website | emblem only, as raster and as vector | |
-| Flyers of the communications team (InDesign PDFs, 2026) | vector | basis of the local file |
+| Flyers of the communications team (InDesign PDFs, 2026) | vector | usable as a local file through `scripts/logo-from-flyer.sh` |
 | University agreement (Hochschulvertrag, PDF) | raster, 3322 × 1500 | muted colour version |
 | Official SVG with clear space, formerly on a subdomain | vector | no longer available today, only as a copy in the Internet Archive (June 2023) |
 | Negative version with a white wordmark | raster | only as a copy in the Internet Archive (July 2025) |
-| Wikimedia Commons, `File:Logo_Hochschule_Hof.svg` | vector | CC BY-SA 4.0, uploaded by an account "HAW Hof" whose affiliation is not proven; a CC licence does not cover trade mark rights. Not used |
+| Wikimedia Commons, `File:Logo_Hochschule_Hof.svg` | vector with clear space | stated as CC BY-SA 4.0, uploaded in March 2021 by an account "HAW Hof" whose affiliation is not proven. The local file since 21 December 2026 |
 
 ### File in use
 
-The local file `deck/brand/logo.svg` is the unmodified vector logo from page 1 of the flyer "Kommunikationsdesign" (October 2026), which is linked on the page of the degree programme. The 49 paths were read with `pdftocairo -svg` and copied byte for byte into an SVG file of their own, without redrawing anything. `scripts/logo-from-flyer.sh` repeats this and verifies the checksums. The source, checksums and retrieval date are in `docs/logo-provenance.json`, and `npm run check` compares a local file with them.
+The local file `deck/brand/logo.svg` is the unmodified SVG file from Wikimedia Commons. Its margin on the left, top and bottom is one emblem width, as in the earlier official SVG.
 
-The university does not provide this file as its logo. It should be replaced with an approved file as soon as there is one.
+A second option is the vector logo from page 1 of the flyer "Kommunikationsdesign" (October 2026), which is linked on the page of the degree programme. The 49 paths were read with `pdftocairo -svg` and copied byte for byte into an SVG file of their own, without redrawing anything. `scripts/logo-from-flyer.sh` repeats this and verifies the checksums.
+
+The source, checksums and retrieval date of both files are in `docs/logo-provenance.json`, and `npm run check` compares a local file with them. The university does not provide either of them as its logo. They should be replaced with an approved file as soon as there is one.
 
 ### Colour versions, clear space, minimum size
 
@@ -153,6 +155,7 @@ This is what was found:
 - The website's legal notice (Impressum) says nothing about copyright, rights of use, trade marks or the logo. According to it, the president is authorised to represent the university.
 - The legal notices of the magazine campuls and of the degree programme site hofdesigner require written consent for copying and distribution beyond the limits of copyright law. This applies to their content and does not mention the logo.
 - A press release of December 2025 allows the editorial use of a press photo. This does not concern the logo.
+- Wikimedia Commons states CC BY-SA 4.0 for the file used locally. The licence requires naming the author, the licence and any changes, and passing on adapted versions under the same licence. It does not cover trade mark rights (section 2(b)(2)). Whether the university uploaded the file itself is not proven.
 - The GitHub terms of service make the person who uploads third-party content responsible for it. Forks remain even if the file is deleted later.
 
 For the three cases, this means:
@@ -203,7 +206,7 @@ The website uses "Source Sans Pro" in version 18. Source Sans 3 is the successor
 
 ## List of sources
 
-Retrieved on 8 and 9 November 2026.
+Retrieved on 8 and 9 November 2026, the file from Wikimedia Commons on 21 December 2026.
 
 - Website: https://www.hof-university.de/ and https://www.hof-university.com/
 - Pages measured: https://www.hof-university.de/hochschule.html, https://www.hof-university.de/studium.html, https://www.hof-university.de/studium/studiengaenge-und-weiterbildungs-programme/studiengaenge/informatik-bsc.html, https://www.hof-university.de/ueber-die-hochschule/fakultaeten/informatik.html, https://www.hof-university.de/hochschule/aktuelles/newsroom.html, https://www.hof-university.de/hochschule/aktuelles/veranstaltungen.html, https://www.hof-university.de/forschung-transfer.html, https://www.hof-university.de/international.html, https://www.hof-university.de/ueber-die-hochschule/fakultaeten/wirtschaftswissenschaften.html, https://www.hof-university.de/studium/services-fuer-studierende/bibliothek.html
@@ -221,7 +224,7 @@ Retrieved on 8 and 9 November 2026.
 - Earlier official SVG (archive copy): https://web.archive.org/web/20230611170427id_/https://inwa.hof-university.de/wp-content/uploads/2023/04/Logo-RGB_HG-Weiss_Hochschule-Hof-mit-Subline-und-Schutzraum.svg
 - Negative version (archive copy): https://web.archive.org/web/20250706183631id_/https://sso.hof-university.de/idp/images/Logo_Hochschule_Hof_weiss.png
 - PowerPoint template: entry in the Internet Archive of 31 May 2022, the file name starts with `csm_HH_PowerPoint_Mastervorlage_100122_Vorlesungs_Mastervorlage_3_`, search at https://web.archive.org/
-- Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Logo_Hochschule_Hof.svg
+- Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Logo_Hochschule_Hof.svg, licence https://creativecommons.org/licenses/by-sa/4.0/legalcode
 - GitHub terms of service: https://docs.github.com/en/site-policy/github-terms/github-terms-of-service
 - EU trade mark register (spot check): https://euipo.europa.eu/eSearch/
 - Sora: https://github.com/sora-xor/sora-font, licence https://raw.githubusercontent.com/google/fonts/main/ofl/sora/OFL.txt

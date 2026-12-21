@@ -29,9 +29,16 @@ From npm 12 on, install scripts of dependencies are blocked. `allowScripts` in `
 The theme looks for the logo at `brand/logo.svg` in the deck's folder, so here at `deck/brand/logo.svg`. Without the file, the slides show a dashed placeholder.
 
 1. **Recommended:** ask the university's communications team for an approved logo file and save it as `deck/brand/logo.svg` (`logo.png` and `logo.webp` work too). Then record its provenance in [docs/logo-provenance.json](docs/logo-provenance.json), otherwise `npm run check` reports an error.
-2. **Until then:** `bash scripts/logo-from-flyer.sh` creates the file locally from a public flyer of the university and compares it with the documented checksums. This needs `curl`, `pdftocairo` (Poppler, for example `brew install poppler`), `python3` and `shasum`. Tested with Poppler 26.11.0 and cairo 1.18.6.
+2. **Until then:** download [Logo_Hochschule_Hof.svg](https://commons.wikimedia.org/wiki/File:Logo_Hochschule_Hof.svg) from Wikimedia Commons and save it there. Its provenance is already recorded.
 
-This option is not approved either: slides, PDFs and builds that students receive or that are published contain the logo (open point 1 in [docs/sources.md](docs/sources.md)).
+   ```bash
+   mkdir -p deck/brand
+   cp ~/Downloads/Logo_Hochschule_Hof.svg deck/brand/logo.svg
+   ```
+
+3. **Or:** `bash scripts/logo-from-flyer.sh` creates the file locally from a public flyer of the university and compares it with the documented checksums. This needs `curl`, `pdftocairo` (Poppler, for example `brew install poppler`), `python3` and `shasum`. Tested with Poppler 26.11.0 and cairo 1.18.6.
+
+Options 2 and 3 are not approved: slides, PDFs and builds that students receive or that are published contain the logo (open point 1 in [docs/sources.md](docs/sources.md)).
 
 Do not commit the logo file. `deck/brand/` is in `.gitignore`. `npm run check` finds copies of the logo file outside `deck/brand/` before you commit. If `deck/brand/` or exports were committed anyway, the CI only reports it after the push.
 
@@ -185,7 +192,7 @@ brand/
 slides*.pdf
 ```
 
-**4. Logo.** Request or create it as described in [Set up the logo](#set-up-the-logo) and save it as `brand/logo.svg` next to `slides.md`. The script `scripts/logo-from-flyer.sh` is not part of the package: run it in a clone of this repository and copy the resulting `deck/brand/logo.svg` over. In a CI, `test -z "$(git ls-files '*brand/*')"` detects a logo that was committed anyway, also in a subfolder.
+**4. Logo.** Request, download or create it as described in [Set up the logo](#set-up-the-logo) and save it as `brand/logo.svg` next to `slides.md`. The script `scripts/logo-from-flyer.sh` is not part of the package: run it in a clone of this repository and copy the resulting `deck/brand/logo.svg` over. In a CI, `test -z "$(git ls-files '*brand/*')"` detects a logo that was committed anyway, also in a subfolder.
 
 **5. More.**
 
