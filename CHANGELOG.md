@@ -4,6 +4,7 @@
 
 - Theme mit zwölf Layouts: `cover`, `section`, `subsection`, `content`, `content-image`, `compare`, `goodbad`, `hero`, `interactive`, `mermaid`, `diagram`, `closing`
 - Komponenten `Agenda`, `Card`, `CardGrid`, `Figure`, `SplitView`, `StepList`, `Step`
+- Quizfolie mit der Komponente `QuizTime`: animierter Kartenstapel und Podium, Texte deutsch oder englisch
 - Logo in der Ecke und Fußzeile mit Veranstaltung, Kapitel und Seitenzahl
 - Schriften Sora und Source Sans 3 im Paket, keine Anfragen an Google Fonts
 - Syntaxfarben und Mermaid-Farben aus den Hochschulfarben, alle Textpaare mit mindestens 4,5 : 1

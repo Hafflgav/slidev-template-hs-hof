@@ -221,3 +221,21 @@ Arbeiten Sie zu zweit. Verwenden Sie höchstens sechs Aufgaben und ein Gateway.
 <!--
 Zeit stoppen, danach zwei Lösungen vorstellen lassen.
 -->
+
+---
+layout: content
+kicker: Live-Quiz
+---
+
+<!--
+PFLICHT: die Komponente QuizTime mit name (Name des Quiz) und questions (Zahl der Fragen). Der Name ist die Überschrift, # Titel entfällt.
+OPTIONAL: kicker; join (Seite zum Mitmachen); href (Seite, auf der die Lehrperson das Quiz startet), nur damit erscheint der Startknopf.
+GRENZE: Name höchstens zwei Zeilen, sonst nichts auf der Folie.
+VERWENDUNG: Live-Quiz, etwa in Kahoot, zum Beispiel am Ende eines Kapitels. Je Frage liegt eine Karte auf dem Stapel. Die Animation läuft bei jedem Öffnen der Folie.
+-->
+
+<QuizTime name="BPMN-Grundlagen" questions="5" join="https://kahoot.it" href="https://create.kahoot.it"></QuizTime>
+
+<!--
+Erst starten, wenn alle beigetreten sind. Das Quiz öffnet sich in einem neuen Tab, danach geht es hier weiter.
+-->

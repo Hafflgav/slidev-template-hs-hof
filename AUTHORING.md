@@ -73,6 +73,24 @@ vorname.nachname@hof-university.de
 - `Figure` zeigt ein Bild höchstens 300 px hoch. `height="250px"` ändert das; eine Zahl ohne Einheit gilt als px. Große Bilder gehören in die Layouts `content-image` oder `diagram`.
 - Komponenten mit schließendem Tag schreiben. `Card` und `Step` dürfen in einer Zeile stehen, Inline-Markdown darin funktioniert trotzdem, wenn die Komponente allein in ihrer Zeile steht und höchstens drei Leerzeichen eingerückt ist. In anderen Komponenten Markdown durch Leerzeilen vom Tag trennen.
 
+### Quizfolie
+
+`QuizTime` kündigt ein Live-Quiz an, etwa in Kahoot, zum Beispiel am Ende eines Kapitels. Die Komponente steht allein auf einer `content`-Folie. `# Titel` entfällt, weil `name` die Überschrift ist:
+
+```md
+<QuizTime name="BPMN-Grundlagen" questions="5" join="https://kahoot.it"></QuizTime>
+```
+
+| Option | Pflicht | Bedeutung |
+|---|---|---|
+| `name` | ja | Name des Quiz, höchstens zwei Zeilen |
+| `questions` | ja | Zahl der Fragen, bestimmt auch die Zahl der Karten |
+| `join` | nein | Seite, auf der die Teilnehmenden beitreten. Sie steht ohne `https://` zum Abtippen auf der Folie, also eine kurze Adresse wählen |
+| `href` | nein | Seite, auf der die Lehrperson das Quiz startet. Nur damit erscheint der Startknopf |
+
+- Die Animation läuft bei jedem Öffnen der Folie, ohne Klick. Übersicht, Export und Geräte mit der Einstellung „Bewegung reduzieren“ zeigen sofort den Endzustand.
+- Die festen Texte wie „Mitmachen auf“ sind deutsch. In einem englischen Foliensatz stehen sie auf Englisch, sobald die Kopfzeilen `htmlAttrs: { lang: en }` enthalten.
+
 ## Gestaltung
 
 - **Farben** kommen nur über Layouts und `color`-Optionen. Keine Farbwerte, keine Farbklassen und kein rohes HTML in Folien. So bleiben alle Kombinationen lesbar: Schwarz auf Gelb, Grün und Rot, Weiß auf Blau.

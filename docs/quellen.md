@@ -1,6 +1,6 @@
 # Quellen, Rechte und Annahmen
 
-Stand: 10. November 2026. Dieses Dokument hält fest, woher Gestaltung, Logo und Schriften des Templates stammen, was zu den Nutzungsrechten bekannt ist, welche Annahmen getroffen wurden und was noch offen ist. Es ist keine Rechtsberatung. Mit der Hochschule wurde noch nicht gesprochen.
+Stand: 21. Dezember 2026. Dieses Dokument hält fest, woher Gestaltung, Logo und Schriften des Templates stammen, was zu den Nutzungsrechten bekannt ist, welche Annahmen getroffen wurden und was noch offen ist. Es ist keine Rechtsberatung. Mit der Hochschule wurde noch nicht gesprochen.
 
 ## Kurzfassung
 
@@ -9,7 +9,7 @@ Stand: 10. November 2026. Dieses Dokument hält fest, woher Gestaltung, Logo und
 - Das **Logo liegt nicht im Repository**. Für eine Weitergabe der Logodatei in einem öffentlichen Repository fand sich keine Erlaubnis. Das Theme zeigt ein lokal abgelegtes Logo an, sonst einen Platzhalter.
 - Code, Konfiguration und Dokumentation stehen unter der **MIT-Lizenz** (`LICENSE`). Name, Logo, Claim und andere Kennzeichen der Hochschule sind davon ausgenommen.
 - Die Schriften Sora und Source Sans 3 stehen unter der SIL Open Font License 1.1 und liegen dem Theme bei.
-- Teile der Theme-Mechanik und der Prüfregeln sind aus dem Miragon Slidev Deck Template übernommen (MIT-Lizenz, siehe `THIRD_PARTY_NOTICES.md`). Gestalterisch ist nichts davon übernommen.
+- Teile der Theme-Mechanik und der Prüfregeln sind aus dem Miragon Slidev Deck Template und der Miragon Brand Toolbox übernommen (MIT-Lizenz, siehe `THIRD_PARTY_NOTICES.md`). Gestalterisch ist nichts davon übernommen.
 
 ## 1. Gestaltung
 
@@ -94,6 +94,7 @@ Die Größen sind von 1440 px Seitenbreite auf die 980 px breite Folie umgerechn
 | `goodbad` | wie `compare` | Bewertung als grüne oder rote Fläche |
 | `closing` | wie `cover`; gelbe Kontaktfläche nach der Kontaktkarte auf der Fakultätsseite Informatik | Kontaktfläche an Stelle des Fotos |
 | `interactive`, `mermaid`, `diagram` | keine Entsprechung | aus den Tokens gestaltet |
+| Quizfolie (`QuizTime`) | bündige Farbkacheln für Antwortfelder und Podium, sonst keine Entsprechung | gedrehte Karten und Animation; Formen und Farben der Antwortfelder wie bei Kahoot; auf dem Podium nur Gelb und Blau, weil Grün und Rot bei `goodbad` für die Bewertung stehen; Startknopf als eckige Fläche |
 | Logo in der Ecke, Fußzeile mit Seitenzahl | keine Entsprechung (Folienelemente) | Anpassung |
 
 Nicht übernommen sind Kopfzeile, Menü, Suche, Fußzeilen-Links, Social-Media-Symbole, Akkordeons, Slider, Pillen-Schaltflächen und Kampagnengrafiken.
@@ -228,3 +229,4 @@ Abgerufen am 8. und 9. November 2026.
 - OFL-FAQ: https://openfontlicense.org/documents/OFL-FAQ.txt
 - Lucide: https://github.com/lucide-icons/lucide/blob/main/LICENSE
 - Technische und strukturelle Referenz: https://github.com/Miragon/slidev-deck-template (Commit `bd986f3`)
+- Vorlage für den Kartenstapel der Quizfolie, abgerufen am 21. Dezember 2026: https://github.com/Miragon/brand-toolbox/blob/6e63bac063cfa59b60a08635993286e35ae30fa1/kits/slidev/packages/toolkit/components/QuizTime.vue

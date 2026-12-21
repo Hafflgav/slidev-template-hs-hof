@@ -45,7 +45,7 @@ Die Logodatei nicht einchecken. `deck/brand/` steht in `.gitignore`. `npm run ch
 | `npm run export` | `folien.pdf`, eine Seite pro Folie im Endzustand |
 | `npm run export:klicks` | `folien-klicks.pdf`, eine Seite pro Klickschritt |
 | `npm run vorschau` | jede Folie als PNG in `.slidev/vorschau/`; eine einzelne mit `npm run vorschau -- --range 5` |
-| `npm run vorschau:bild` | erneuert `docs/vorschau.png` aus den Folien 1, 3, 6 und 18; legt `deck/brand/` dafür kurz beiseite, damit das Bild den Platzhalter zeigt |
+| `npm run vorschau:bild` | erneuert `docs/vorschau.png` aus den Folien 1, 3, 6 und 19; legt `deck/brand/` dafür kurz beiseite, damit das Bild den Platzhalter zeigt |
 
 Weitere Varianten:
 
@@ -79,7 +79,7 @@ Als Hinweis, ohne abzubrechen, meldet sie zu lange Titel, Listen mit mehr als f�
 
 ```text
 layouts/              Layouts des Themes
-components/           Komponenten wie Agenda, Card, CardGrid, Figure
+components/           Komponenten wie Agenda, Card, CardGrid, Figure, QuizTime
 global/, global-top.vue
                       Logo in der Ecke und Fußzeile mit Kapitel und Seitenzahl
 styles/               Farben (theme.css), Schriften, Typografie, Code, Tabellen
