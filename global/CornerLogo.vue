@@ -4,7 +4,7 @@ import { useNav } from '@slidev/client'
 import HofLogo from '../components/HofLogo.vue'
 
 const { currentLayout } = useNav()
-// Titel und Abschluss zeigen das Logo groß im eigenen Layout.
+// The title and closing slides show the large logo in their own layout.
 const visible = computed(() => !['cover', 'closing'].includes(currentLayout.value ?? ''))
 </script>
 
@@ -15,8 +15,8 @@ const visible = computed(() => !['cover', 'closing'].includes(currentLayout.valu
 </template>
 
 <style scoped>
-/* Bündig mit dem rechten Inhaltsrand; Schutzraum etwa eine Emblembreite
-   (Annahme, siehe docs/quellen.md). */
+/* Flush with the right edge of the content; clear space of about one emblem
+   width (assumption, see docs/sources.md). */
 .corner-logo {
   position: absolute;
   top: 22px;

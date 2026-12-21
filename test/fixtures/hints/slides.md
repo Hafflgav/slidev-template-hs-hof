@@ -3,7 +3,7 @@ theme: hs-hof
 layout: cover
 ---
 
-# Ein sehr langer Titel für die Titelfolie, der deutlich mehr als zwei Zeilen braucht
+# A very long title for the title slide that clearly needs more than two lines
 
 ---
 layout: content
@@ -17,23 +17,23 @@ layout: content
 layout: content
 ---
 
-# Lange Liste
+# Long list
 
-- Eins, mit einer Zeile,
-  die eingerückt weitergeht
-- Zwei
-mit fauler Fortsetzung
-- Drei
+- One, with a line
+  that goes on indented
+- Two
+with a lazy continuation
+- Three
 
-- Vier nach einer Leerzeile
-- Fünf
-- Sechs
+- Four after a blank line
+- Five
+- Six
 
 ---
 layout: content
 ---
 
-# Langer Code
+# Long code
 
 ```js
 const a = 1
@@ -55,7 +55,7 @@ const m = 13
 layout: compare
 ---
 
-# Zwei Spalten
+# Two columns
 
 ::left::
 
@@ -68,14 +68,14 @@ layout: compare
 ::right::
 
 ```js
-const zuLang = 'Diese Zeile ist für eine Spalte zu lang'
+const tooLong = 'This line does not fit into one column'
 ```
 
 ---
 layout: mermaid
 ---
 
-# Torte
+# Pie
 
 ```mermaid
 pie
@@ -90,9 +90,9 @@ pie
 layout: content
 ---
 
-# Lange Tabelle
+# Long table
 
-| Nr. | Wert |
+| No. | Value |
 |---|---|
 | 1 | a |
 | 2 | b |
@@ -107,9 +107,9 @@ layout: content
 layout: closing
 ---
 
-# Vielen herzlichen Dank für Ihre Aufmerksamkeit
+# Thank you very much for your attention
 
 ::contact::
 
-Name der Lehrperson
-Raum B 123
+Name of the lecturer
+Room B 123

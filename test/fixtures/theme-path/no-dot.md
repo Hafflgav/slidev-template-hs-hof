@@ -3,4 +3,4 @@ theme: node_modules/slidev-theme-hs-hof
 layout: cover
 ---
 
-# Theme fehlt, Pfad ohne Punkt
+# Theme missing, path without a dot

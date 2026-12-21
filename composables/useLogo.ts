@@ -1,16 +1,15 @@
-import placeholder from '../assets/logo-platzhalter.svg'
+import placeholder from '../assets/logo-placeholder.svg'
 
-// Vite löst Muster mit führendem "/" relativ zum Ordner des Foliensatzes auf.
-// Liegt dort brand/logo.svg (oder .png, .webp), wird es verwendet, sonst
-// erscheint der Platzhalter. So bleibt das noch nicht freigegebene Logo
-// außerhalb des Theme-Pakets.
+// Vite resolves patterns with a leading "/" relative to the deck's folder. If
+// brand/logo.svg (or .png, .webp) is there, it is used, otherwise the placeholder
+// appears. This keeps the logo out of the theme package until it is approved.
 const found = import.meta.glob('/brand/logo.{svg,png,webp}', {
   eager: true,
   query: '?url',
   import: 'default',
 }) as Record<string, string>
 
-// SVG vor PNG vor WebP, damit eine freigegebene Vektordatei immer gewinnt.
+// SVG before PNG before WebP, so that an approved vector file always wins.
 const deckLogo = found['/brand/logo.svg'] ?? found['/brand/logo.png'] ?? found['/brand/logo.webp']
 
 export const logoSrc: string = deckLogo ?? placeholder

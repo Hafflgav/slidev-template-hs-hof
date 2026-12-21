@@ -3,122 +3,122 @@ layout: section
 ---
 
 <!--
-PFLICHT: eine Überschrift. Sie erscheint in der Farbfläche, in der Agenda und in der Fußzeile.
-OPTIONAL: ein kurzer Absatz oder bis zu drei Punkte; kicker (Standard „Kapitel N“); color (yellow, green, red, blue), sonst wechselt die Farbe automatisch.
-GRENZE: Titel höchstens drei kurze Zeilen in der Fläche.
-VERWENDUNG: eröffnet jedes Kapitel. Jede Kapiteldatei beginnt mit dieser Folie.
+REQUIRED: a heading. It appears in the coloured area, in the agenda and in the footer.
+OPTIONAL: a short paragraph or up to three items; kicker (default "Chapter N", in German decks "Kapitel N"); color (yellow, green, red, blue), otherwise the colour changes automatically.
+LIMIT: title at most three short lines in the area.
+USE: opens every chapter. Every chapter file starts with this slide.
 -->
 
-# Das Template
+# The template
 
-Aufbau, Arbeitsweise und Bausteine
+Structure, workflow and building blocks
 
 <!--
-Erstes Kapitel: was das Template kann und wie man damit arbeitet.
+First chapter: what the template can do and how to work with it.
 -->
 
 ---
 layout: content
-kicker: Das Template
+kicker: The template
 ---
 
 <!--
-PFLICHT: eine Überschrift.
-OPTIONAL: kicker, Absätze, Aufzählung, Codeblock, Tabelle, Komponenten wie CardGrid, Card, SplitView, Figure und StepList.
-GRENZE: höchstens fünf Punkte ohne Unterpunkte, Titel höchstens zwei Zeilen. Lieber eine zweite Folie als kleinere Schrift.
-VERWENDUNG: das Standardlayout für Inhalte. Folien ohne layout-Angabe sehen genauso aus.
+REQUIRED: a heading.
+OPTIONAL: kicker, paragraphs, a list, a code block, a table, components such as CardGrid, Card, SplitView, Figure and StepList.
+LIMIT: at most five items without nested items, title at most two lines. Better a second slide than smaller text.
+USE: the standard layout for content. Slides without a layout look exactly the same.
 -->
 
-# Was das Template mitbringt
+# What the template includes
 
-- Layouts für Titel, Kapitel, Inhalte, Vergleiche, Übungen und Diagramme
-- Farben, Schriften und Formen nach der Website der Hochschule Hof
-- Schriften im Paket, damit Folien auch ohne Internet funktionieren
-- Eine Prüfung für Layouts, Farben und Alternativtexte
+- Layouts for titles, chapters, content, comparisons, exercises and diagrams
+- Colours, fonts and shapes based on the website of Hochschule Hof
+- Fonts in the package, so that slides also work without the internet
+- A check for layouts, colours and alt texts
 
-[Website der Hochschule Hof](https://www.hof-university.de)
+[Website of Hochschule Hof](https://www.hof-university.de)
 
 <!--
-Die Gestaltung folgt der Website, weil öffentlich keine Gestaltungsrichtlinie zu finden war. Details stehen in docs/quellen.md.
+The design follows the website, because no public design guideline could be found. Details are in docs/sources.md.
 -->
 
 ---
 layout: subsection
-kicker: Das Template
+kicker: The template
 ---
 
 <!--
-PFLICHT: eine Überschrift.
-OPTIONAL: kicker, ein Satz darunter.
-GRENZE: Titel eine Zeile, höchstens ein Satz.
-VERWENDUNG: gliedert ein langes Kapitel. Zählt in der Agenda nicht als eigenes Kapitel.
+REQUIRED: a heading.
+OPTIONAL: kicker, one sentence below it.
+LIMIT: title one line, at most one sentence.
+USE: structures a long chapter. It does not count as a chapter of its own in the agenda.
 -->
 
-# Bausteine im Überblick
+# Building blocks at a glance
 
-Karten, Code und Tabellen auf Inhaltsfolien
+Cards, code and tables on content slides
 
 <!--
-Unterabschnitt. Überleitung: drei Bausteine, die auf fast jeder Inhaltsfolie vorkommen.
+Subsection. Transition: three building blocks that appear on almost every content slide.
 -->
 
 ---
 layout: content
-kicker: Bausteine
+kicker: Building blocks
 ---
 
-# In drei Schritten zur ersten Folie
+# Three steps to your first slide
 
 <CardGrid cols="3" flush>
-<Card title="Installieren" color="yellow" icon="i-lucide-download">`npm ci`, danach `npm run dev` für die Vorschau.</Card>
-<Card title="Schreiben" color="green" icon="i-lucide-pencil">Die passende Demo-Folie kopieren und den Inhalt ersetzen.</Card>
-<Card title="Bauen" color="red" icon="i-lucide-hammer">`npm run build` erzeugt eine statische Website.</Card>
+<Card title="Install" color="yellow" icon="i-lucide-download">`npm ci`, then `npm run dev` for the preview.</Card>
+<Card title="Write" color="green" icon="i-lucide-pencil">Copy the matching demo slide and replace the content.</Card>
+<Card title="Build" color="red" icon="i-lucide-hammer">`npm run build` creates a static website.</Card>
 </CardGrid>
 
 <!--
-Mit flush stehen farbige Karten bündig nebeneinander wie die Kacheln auf der Startseite der Hochschule. Ohne color und ohne flush sind sie hellgrau und haben Abstand.
+With flush, coloured cards stand side by side without gaps, like the tiles on the university's home page. Without color and without flush, they are light grey and have gaps.
 -->
 
 ---
 layout: content
-kicker: Bausteine
+kicker: Building blocks
 ---
 
-# Eine Folie im Quelltext
+# A slide in source code
 
 ```md
 ---
 layout: content
-kicker: Grundlagen
+kicker: Basics
 ---
 
-# Titel der Folie
+# Title of the slide
 
-- Erster Punkt
-- Zweiter Punkt
+- First item
+- Second item
 ```
 
 <!--
-Jede Folie beginnt mit drei Strichen und einer Frontmatter. Das Layout bestimmt das Aussehen, der Inhalt ist normales Markdown.
+Every slide starts with three dashes and a frontmatter block. The layout determines the look, the content is plain Markdown.
 -->
 
 ---
 layout: content
-kicker: Bausteine
+kicker: Building blocks
 ---
 
-# Die wichtigsten Layouts
+# The most important layouts
 
-| Layout | Wofür | Grenze |
+| Layout | Used for | Limit |
 |---|---|---|
-| `cover` | Titelfolie | Titel höchstens zwei Zeilen |
-| `section` | Kapitelanfang | Titel höchstens drei kurze Zeilen |
-| `content` | Inhalte aller Art | höchstens fünf Punkte |
-| `content-image` | Text mit Bild | ein Bild, vier Punkte |
-| `compare` | zwei Varianten | vier Punkte je Seite |
-| `interactive` | Übung oder Frage | eine Aufgabe |
-| `closing` | Abschluss | vier Kontaktzeilen |
+| `cover` | Title slide | Title of at most two lines |
+| `section` | Start of a chapter | Title of at most three short lines |
+| `content` | Content of all kinds | At most five items |
+| `content-image` | Text with an image | One image, four items |
+| `compare` | Two options | Four items per side |
+| `interactive` | Exercise or question | One task |
+| `closing` | Last slide | Four contact lines |
 
 <!--
-Die vollständige Liste mit allen Optionen steht in AUTHORING.md. Überleitung: Wie sieht das in einer echten Lehreinheit aus?
+The full list with all options is in AUTHORING.md. Transition: what does this look like in a real teaching unit?
 -->

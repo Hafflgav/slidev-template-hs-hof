@@ -5,8 +5,8 @@ defineProps<{ image?: string, imageAlt?: string }>()
 </script>
 
 <template>
-  <!-- Überlappende Flächen wie im Kopfbereich der Website. Ohne Foto steht eine
-       blaue Fläche an seiner Stelle (Anpassung, siehe docs/quellen.md). -->
+  <!-- Overlapping areas as in the header of the website. Without a photo, a blue
+       area takes its place (adaptation, see docs/sources.md). -->
   <div class="motif">
     <img v-if="image" class="motif__image" :src="withBase(image)" :alt="imageAlt ?? ''">
     <div v-else class="motif__image hof-plane hof-color-blue" aria-hidden="true" />

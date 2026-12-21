@@ -1,10 +1,10 @@
 /*
- * Farben und Schriften der Hochschule Hof.
+ * Colours and fonts of Hochschule Hof.
  *
- * Quelle: Stylesheet und Darstellung von www.hof-university.de, gemessen am
- * 2026-11-08. Herkunft, Annahmen und offene Punkte stehen in docs/quellen.md.
- * Farbwerte stehen nur hier sowie in setup/mermaid.ts und setup/shiki.ts, die
- * Literale brauchen und diese Werte spiegeln.
+ * Source: stylesheet and rendering of www.hof-university.de, measured on
+ * 2026-11-08. Origin, assumptions and open points are in docs/sources.md.
+ * Colour values live only here and in setup/mermaid.ts and setup/shiki.ts, which
+ * need literals and mirror these values.
  */
 :root {
   --hof-black: #000000;
@@ -16,7 +16,7 @@
   --hof-yellow: #fece00;
   --hof-green: #0bda7d;
 
-  /* Rollen */
+  /* Roles */
   --hof-text: var(--hof-black);
   --hof-text-muted: var(--hof-ink-rule);
   --hof-surface: var(--hof-white);
@@ -27,7 +27,7 @@
   --hof-font-body: 'Source Sans 3', 'Source Sans Pro', ui-sans-serif, system-ui, sans-serif;
   --hof-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
 
-  /* Sora hat keinen Pfeil; als Maske sieht er in jeder Schrift gleich aus. */
+  /* Sora has no arrow; as a mask it looks the same in every font. */
   --hof-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16M14 6l6 6-6 6'/%3E%3C/svg%3E");
 
   --slidev-theme-primary: var(--hof-blue);
@@ -35,9 +35,9 @@
 }
 
 /*
- * Farbflächen: Text- und Flächenfarbe gehören zusammen, damit jede Kombination
- * den Kontrast aus docs/quellen.md einhält (Schwarz auf Gelb, Grün und Rot,
- * Weiß auf Blau, wie auf der Website).
+ * Coloured areas: text and background colour belong together, so that every
+ * combination keeps the contrast from docs/sources.md (black on yellow, green and
+ * red, white on blue, as on the website).
  */
 .hof-color-yellow { --hof-plane: var(--hof-yellow); --hof-on-plane: var(--hof-black); }
 .hof-color-green { --hof-plane: var(--hof-green); --hof-on-plane: var(--hof-black); }
@@ -45,8 +45,8 @@
 .hof-color-blue { --hof-plane: var(--hof-blue); --hof-on-plane: var(--hof-white); }
 .hof-color-soft { --hof-plane: var(--hof-soft); --hof-on-plane: var(--hof-black); }
 
-/* Hintergrund für Inline-Code auf der Fläche: von der Textfarbe weg abgetönt,
-   damit der Kontrast mindestens 4,5 : 1 bleibt (Rot 5,3, Blau 6,4). */
+/* Background for inline code on the area: shaded away from the text colour, so
+   that the contrast stays at least 4.5:1 (red 5.3, blue 6.4). */
 .hof-color-yellow { --hof-code-bg: color-mix(in srgb, var(--hof-yellow) 88%, var(--hof-black)); }
 .hof-color-green { --hof-code-bg: color-mix(in srgb, var(--hof-green) 88%, var(--hof-black)); }
 .hof-color-red { --hof-code-bg: color-mix(in srgb, var(--hof-red) 85%, var(--hof-white)); }
@@ -58,11 +58,11 @@
   color: var(--hof-on-plane);
 }
 
-/* Grauer Nebentext wie Bildquellen hat auf den kräftigen Flächen zu wenig
-   Kontrast (Grün 3,9, Rot 1,6, Blau 1,5); dort nimmt er die Textfarbe der
-   Fläche an. Nur auf .hof-plane: hero und section färben nur die Überschrift. */
+/* Grey secondary text such as image credits has too little contrast on the strong
+   colours (green 3.9, red 1.6, blue 1.5); there it takes the text colour of the
+   area. Only on .hof-plane: hero and section colour just the heading. */
 .hof-plane:is(.hof-color-yellow, .hof-color-green, .hof-color-red, .hof-color-blue) { --hof-text-muted: var(--hof-on-plane); }
 .hof-plane.hof-color-soft { --hof-text-muted: var(--hof-ink-rule); }
 
-/* Die Website lässt farbige Flächen multiplizierend überlappen. */
+/* The website lets coloured areas overlap with multiply. */
 .hof-multiply { mix-blend-mode: multiply; }

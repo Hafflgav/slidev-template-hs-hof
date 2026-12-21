@@ -8,7 +8,7 @@ const props = withDefaults(defineProps<{
   alt?: string
   caption?: string
   source?: string
-  /** Höchste Bildhöhe; darüber wird das Bild verkleinert statt unter die Fußzeile zu laufen. */
+  /** Maximum image height; taller images are scaled down instead of running under the footer. */
   height?: string | number
 }>(), {
   height: '300px',
@@ -16,7 +16,7 @@ const props = withDefaults(defineProps<{
 
 const labels = useLabels()
 
-// Eine Zahl ohne Einheit gilt als px, wie beim height-Attribut von <img>.
+// A number without a unit counts as px, as in the height attribute of <img>.
 const maxHeight = computed(() => (/^\d+(?:\.\d+)?$/.test(String(props.height).trim()) ? `${String(props.height).trim()}px` : String(props.height)))
 </script>
 

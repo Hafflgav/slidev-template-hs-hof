@@ -1,7 +1,7 @@
 /*
- * Gemeinsame Geometrie und Typografie aller Layouts. Alle Größen sind feste
- * Werte, weil die Folie eine 980 px breite, skalierte Fläche ist: vw-Einheiten
- * würden PDF und Bildschirm unterschiedlich aussehen lassen.
+ * Shared geometry and typography of all layouts. All sizes are fixed values,
+ * because the slide is a scaled area 980 px wide: vw units would make the PDF
+ * and the screen look different.
  */
 .hof-slide {
   position: relative;
@@ -12,11 +12,11 @@
   overflow: hidden;
   background: var(--hof-surface);
   color: var(--hof-text);
-  /* Kurze Wörter wandern in die nächste Zeile, nur lange Komposita werden getrennt. */
+  /* Short words move to the next line, only long compounds are hyphenated. */
   hyphenate-limit-chars: 10 4 4;
 }
 
-/* Überzeile und Titel enden vor dem Logo in der rechten oberen Ecke. */
+/* The kicker and the title end before the logo in the top right corner. */
 .hof-kicker {
   max-width: 740px;
   margin: 0 0 8px;
@@ -106,7 +106,7 @@
   mask: var(--hof-arrow) center / contain no-repeat;
 }
 
-/* Mailadressen sind Kontaktdaten, kein Weiterlesen: ohne Pfeil. */
+/* E-mail addresses are contact details, not further reading: no arrow. */
 .hof-prose a[href^='mailto:']::after {
   content: none;
 }

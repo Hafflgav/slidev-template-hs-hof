@@ -21,7 +21,7 @@ defineProps<{
 </template>
 
 <style scoped>
-/* Logo oben, Text unten: ein langer Titel kann so nicht in das Logo laufen. */
+/* Logo at the top, text at the bottom: a long title cannot run into the logo. */
 .cover {
   display: grid;
   grid-template-columns: 500px;

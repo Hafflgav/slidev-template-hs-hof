@@ -25,7 +25,7 @@ defineProps<{ kicker?: string, frontmatter?: Record<string, unknown> }>()
   padding: 48px 56px;
 }
 
-/* Kleiner als der Kapiteltitel, damit die Gliederung lesbar bleibt. */
+/* Smaller than the chapter title, so that the structure stays visible. */
 .subsection__band :deep(h1) {
   margin-bottom: 0;
   font-size: 28px;

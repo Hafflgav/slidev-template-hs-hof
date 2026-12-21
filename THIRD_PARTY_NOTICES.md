@@ -1,18 +1,18 @@
-# Hinweise zu Drittanbietern
+# Third-party notices
 
-Das Theme selbst steht unter der MIT-Lizenz (`LICENSE`). Gebaute Foliensätze enthalten sie, diese Hinweise und die Lizenztexte der Schriften im Ordner `lizenzen/`.
+The theme itself is under the MIT licence (`LICENSE`). Built decks contain that licence, these notices and the licence texts of the fonts in the folder `licenses/`.
 
 ## Miragon Slidev Deck Template
 
-Teile der Theme-Mechanik und der Prüfregeln sind aus dem Miragon Slidev Deck Template übernommen und angepasst, https://github.com/Miragon/slidev-deck-template, Commit `bd986f3`:
+Parts of the theme mechanics and of the check rules were taken from the Miragon Slidev Deck Template and adapted, https://github.com/Miragon/slidev-deck-template, commit `bd986f3`:
 
-- `setup/vite-plugins.ts`: Bereitstellung der Kapitelressourcen unter `/resources/…`
-- `setup/transformers.ts`: Inline-Markdown in einzeiligen Komponenten
-- `composables/useChapters.ts`: Erkennung der Kapitel aus `section`-Folien
-- `utils/withBase.ts`, `components/SplitView.vue`, `components/Step.vue`, `components/StepList.vue`, `components/Agenda.vue` (Verhalten beim Klick)
-- `bin/check.mjs`: die Regeln `no-raw-html`, `sanctioned-layout` und `token-defined`, abgeleitet aus `packages/validator` (`no-raw-html.mjs`, `sanctioned-layout.mjs`, `brand-token-defined.mjs`)
+- `setup/vite-plugins.ts`: serves the chapter resources under `/resources/…`
+- `setup/transformers.ts`: inline Markdown in single-line components
+- `composables/useChapters.ts`: finds the chapters from the `section` slides
+- `utils/withBase.ts`, `components/SplitView.vue`, `components/Step.vue`, `components/StepList.vue`, `components/Agenda.vue` (behaviour on click)
+- `bin/check.mjs`: the rules `no-raw-html`, `sanctioned-layout` and `token-defined`, derived from `packages/validator` (`no-raw-html.mjs`, `sanctioned-layout.mjs`, `brand-token-defined.mjs`)
 
-Gestaltung, Farben, Schriften und Logos des Miragon-Templates sind nicht übernommen. Einzelne Autorenregeln in `AUTHORING.md`, der Aufbau der Hinweisblöcke (PFLICHT, OPTIONAL, GRENZE, VERWENDUNG) und einige Code-Kommentare sind sinngemäß übertragen.
+The design, colours, fonts and logos of the Miragon template were not adopted. Some of the authoring rules in `AUTHORING.md`, the structure of the hint blocks (REQUIRED, OPTIONAL, LIMIT, USE) and some code comments were adopted in substance.
 
 ```text
 MIT License
@@ -40,20 +40,20 @@ SOFTWARE.
 
 ## Miragon Brand Toolbox
 
-Der Kartenstapel in `components/QuizTime.vue` (Fächer aus einer Karte je Frage, Austeilen beim Öffnen der Folie) ist aus `QuizTime.vue` der Miragon Brand Toolbox übernommen und angepasst, https://github.com/Miragon/brand-toolbox, Commit `6e63bac`. Dafür gilt die MIT-Lizenz mit demselben Wortlaut und Copyright-Vermerk wie oben. Farben, Schrift und Formen sind nicht übernommen.
+The card stack in `components/QuizTime.vue` (a fan with one card per question, dealt when the slide opens) was taken from `QuizTime.vue` in the Miragon Brand Toolbox and adapted, https://github.com/Miragon/brand-toolbox, commit `6e63bac`. It is under the MIT licence with the same wording and copyright notice as above. Colours, font and shapes were not adopted.
 
-## Schriften
+## Fonts
 
-| Schrift | Lizenz | Copyright | Lizenztext |
+| Font | Licence | Copyright | Licence text |
 |---|---|---|---|
 | Sora | SIL Open Font License 1.1 | Copyright 2019 The Sora Project Authors (https://github.com/sora-xor/sora-font) | `assets/fonts/OFL-Sora.txt` |
 | Source Sans 3 | SIL Open Font License 1.1 | Copyright 2010-2024 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'. Source is a trademark of Adobe in the United States and/or other countries. | `assets/fonts/OFL-SourceSans3.md` |
 
-Die Sora-Dateien stammen aus `@fontsource-variable/sora` 5.3.0. Die Dateien von Source Sans 3 sind die unveränderten variablen WOFF2-Dateien aus https://github.com/adobe-fonts/source-sans (Branch `release`).
+The Sora files come from `@fontsource-variable/sora` 5.3.0. The files of Source Sans 3 are the unmodified variable WOFF2 files from https://github.com/adobe-fonts/source-sans (branch `release`).
 
 ## Icons
 
-Icons kommen aus [Lucide](https://lucide.dev) über das Paket `@iconify-json/lucide`. Gebaute Foliensätze enthalten die verwendeten Icons. Lizenztext aus https://github.com/lucide-icons/lucide/blob/main/LICENSE, abgerufen am 9. November 2026:
+Icons come from [Lucide](https://lucide.dev) through the package `@iconify-json/lucide`. Built decks contain the icons they use. Licence text from https://github.com/lucide-icons/lucide/blob/main/LICENSE, retrieved on 9 November 2026:
 
 ```text
 ISC License
@@ -104,4 +104,4 @@ SOFTWARE.
 
 ## Hochschule Hof
 
-Logo, Name und Claim der Hochschule Hof gehören der Hochschule und fallen nicht unter die MIT-Lizenz dieses Repositorys. Das Logo ist nicht im Repository enthalten, siehe `docs/quellen.md`.
+The logo, name and slogan of Hochschule Hof belong to the university and are not covered by the MIT licence of this repository. The logo is not in the repository, see `docs/sources.md`.

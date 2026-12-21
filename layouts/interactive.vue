@@ -25,7 +25,7 @@ withDefaults(defineProps<{
 </template>
 
 <style scoped>
-/* Das Band beginnt unter dem Logo, damit das Logo auf Weiß steht. */
+/* The band starts below the logo, so that the logo stands on white. */
 .interactive__band {
   position: absolute;
   top: 88px;

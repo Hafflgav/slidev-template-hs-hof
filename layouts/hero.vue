@@ -28,9 +28,9 @@ withDefaults(defineProps<{
   grid-template-columns: 1fr 540px;
 }
 
-/* Die Frage ist die Farbfläche. Vorbild sind die Fragekacheln unter /studium.html
-   und die breiten Farbblöcke der Studiengangsseiten. Block statt Flex, damit
-   Hervorhebungen und Links im Fließtext der Frage bleiben. */
+/* The question is the coloured area, modelled on the question tiles at
+   /studium.html and the wide colour blocks of the degree programme pages. Block
+   instead of flex, so that emphasis and links stay in the flow of the text. */
 .hero :deep(h1) {
   grid-column: 1;
   grid-row: 1 / span 20;

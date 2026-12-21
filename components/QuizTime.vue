@@ -5,13 +5,13 @@ import { chapterColor } from '../composables/useChapters'
 import { isEnglish } from '../utils/isEnglish'
 
 const props = defineProps<{
-  /** Name des Quiz, zugleich die Überschrift der Folie */
+  /** Name of the quiz, also the heading of the slide */
   name: string
-  /** Zahl der Fragen, zugleich die Zahl der Karten */
+  /** Number of questions, also the number of cards */
   questions: number | string
-  /** Seite, auf der die Teilnehmenden beitreten */
+  /** Page where the participants join */
   join?: string
-  /** Seite, auf der die Lehrperson das Quiz startet; ohne sie entfällt der Startknopf */
+  /** Page where the lecturer starts the quiz; without it, there is no start button */
   href?: string
 }>()
 
@@ -38,14 +38,14 @@ const { isPrintMode } = useNav()
 const { $renderContext } = useSlideContext()
 const active = useIsSlideActive()
 
-// Die Klasse kommt bei jedem Öffnen der Folie neu und startet so die Animation.
-// Ohne sie, in Übersicht, Folienvorschau und Export, steht der Endzustand.
+// The class is added anew each time the slide opens, which starts the animation.
+// Without it, in the overview, slide previews and exports, the end state is shown.
 const running = computed(() => active.value && !isPrintMode.value && ['slide', 'presenter'].includes($renderContext.value))
 
 const count = computed(() => Number(props.questions) || 1)
 
-// Die unterste Karte ist am weitesten gedreht, die vorderste steht gerade. Der
-// Fächer bleibt unter 16 Grad, und die letzte Karte liegt immer vor der Krone.
+// The bottom card is rotated the most, the front one is straight. The fan stays
+// within 16 degrees, and the last card always lands before the crown.
 const cards = computed(() => {
   const last = count.value - 1
   return Array.from({ length: count.value }, (_, i) => ({
@@ -57,10 +57,10 @@ const cards = computed(() => {
   }))
 })
 
-// Die Adresse zum Abtippen
+// The address for typing it in
 const joinLabel = computed(() => props.join?.replace(/^https?:\/\//, '').replace(/\/$/, ''))
 
-// Ein fokussierter Link würde nach der Rückkehr aus dem Quiz die Pfeiltasten abfangen.
+// A focused link would catch the arrow keys after returning from the quiz.
 const blur = (event: MouseEvent) => (event.currentTarget as HTMLElement).blur()
 </script>
 
@@ -113,7 +113,7 @@ const blur = (event: MouseEvent) => (event.currentTarget as HTMLElement).blur()
   line-height: 30px;
 }
 
-/* Mit zwei Klassen, sonst gewinnt die schwarze Linkfarbe aus prose.css. */
+/* With two classes, otherwise the black link colour from prose.css wins. */
 .quiz__text .quiz__start {
   display: inline-block;
   margin-top: 20px;
@@ -128,7 +128,7 @@ const blur = (event: MouseEvent) => (event.currentTarget as HTMLElement).blur()
   outline-offset: 2px;
 }
 
-/* Steht unten rechts auf der Folie, gleich wie viele Zeilen der Name braucht. */
+/* At the bottom right of the slide, no matter how many lines the name needs. */
 .quiz__stage {
   position: absolute;
   right: 56px;
@@ -144,7 +144,7 @@ const blur = (event: MouseEvent) => (event.currentTarget as HTMLElement).blur()
   height: 240px;
 }
 
-/* Um die Ecke unten rechts gedreht, ragt keine Karte unter die Standlinie. */
+/* Rotated around the bottom right corner, no card sticks out below the base line. */
 .quiz__card {
   position: absolute;
   inset: 0;
@@ -184,7 +184,7 @@ const blur = (event: MouseEvent) => (event.currentTarget as HTMLElement).blur()
   overflow: hidden;
 }
 
-/* 20 px liegen unter der Standlinie, damit beim Überschwingen keine Lücke entsteht. */
+/* 20 px are below the base line, so that no gap appears when the motion overshoots. */
 .quiz__step {
   position: relative;
   box-sizing: border-box;

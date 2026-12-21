@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      # Chromium braucht nur der PDF-Export, nicht der Build.
+      # Only the PDF export needs Chromium, not the build.
       PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -27,20 +27,21 @@ jobs:
           node-version: 22
           cache: npm
 
-      # Erkennt eingecheckte Logos und Exporte nur nachträglich; npm run check
-      # sucht zusätzlich nach Kopien der Logodatei im ganzen Repository.
-      - name: Kein Hochschullogo und keine Exporte im Repository, solange die Freigabe fehlt
-        run: test -z "$(git ls-files deck/brand '*-export*' 'folien*.pdf')"
+      # This only catches logos and exports that are already committed; npm run
+      # check also looks for copies of the logo file in the whole repository.
+      - name: No university logo and no exports in the repository without approval
+        run: test -z "$(git ls-files deck/brand '*-export*' ':(glob)*.pdf')"
 
       - run: npm ci
       - run: npm run check
       - run: npm test
       - run: npm run build
 
-      # Wie in der README: Pfad statt Kurzname, Prüfung über prebuild. Slidev baut
-      # auch ohne Theme fehlerfrei, deshalb zum Schluss die Theme-Styles im Build
-      # suchen. Die MIT-Lizenz des Themes muss mit dem Paket in den Build kommen.
-      - name: Theme in einem frischen Foliensatz installieren und bauen
+      # As in the README: a path instead of the short name, and the check runs in
+      # prebuild. Slidev also builds without errors when the theme is missing, so
+      # look for the theme's styles in the build. The theme's MIT licence must
+      # reach the build with the package.
+      - name: Install the theme in a fresh deck and build it
         run: |
           npm pack --pack-destination "$RUNNER_TEMP"
           mkdir "$RUNNER_TEMP/consumer"
@@ -48,7 +49,7 @@ jobs:
           npm init -y > /dev/null
           npm pkg set scripts.prebuild="npm run check" scripts.build="slidev build slides.md" scripts.check="hof-slides-check slides.md"
           npm install -D -E "@slidev/cli@$(node -p "require('$GITHUB_WORKSPACE/package.json').devDependencies['@slidev/cli']")" "$RUNNER_TEMP"/slidev-theme-hs-hof-*.tgz
-          printf -- '---\ntheme: ./node_modules/slidev-theme-hs-hof\nlayout: cover\n---\n\n# Probe\n' > slides.md
+          printf -- '---\ntheme: ./node_modules/slidev-theme-hs-hof\nlayout: cover\n---\n\n# Test\n' > slides.md
           npm run build
           grep -q -- '--hof-blue' dist/assets/*.css
-          grep -q '^MIT License' dist/lizenzen/LICENSE
+          grep -q '^MIT License' dist/licenses/LICENSE

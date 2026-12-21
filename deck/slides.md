@@ -1,29 +1,31 @@
 ---
-title: Slidev-Template der Hochschule Hof
-info: Beispielfoliensatz für das Slidev-Template im Erscheinungsbild der Hochschule Hof.
+title: Slidev template for Hochschule Hof
+info: Example deck for the Slidev template in the look of Hochschule Hof.
 theme: ..
-lang: de
+lang: en
+htmlAttrs:
+  lang: en
 transition: fade
 themeConfig:
-  course: Slidev-Template der Hochschule Hof
+  course: Slidev template for Hochschule Hof
 layout: cover
-kicker: Beispielfoliensatz
-meta: Name der Lehrperson · Fakultät · Wintersemester 2026/27
+kicker: Example deck
+meta: Name of the lecturer · Department · Winter semester 2026/27
 ---
 
 <!--
-PFLICHT: eine Überschrift mit dem Titel der Veranstaltung.
-OPTIONAL: kicker (Überzeile), ein Absatz als Untertitel, meta (Lehrperson, Fakultät, Semester), image und imageAlt für ein Foto an Stelle der blauen Fläche.
-GRENZE: Titel höchstens zwei Zeilen, Untertitel eine Zeile.
-VERWENDUNG: immer die erste Folie. Das Logo kommt aus brand/logo.svg im Ordner des Foliensatzes; fehlt die Datei, erscheint ein Platzhalter.
+REQUIRED: a heading with the title of the course.
+OPTIONAL: kicker, a paragraph as the subtitle, meta (lecturer, department, semester), image and imageAlt for a photo in place of the blue area.
+LIMIT: title at most two lines, subtitle one line.
+USE: always the first slide. The logo comes from brand/logo.svg in the deck's folder; without the file, a placeholder appears.
 -->
 
-# Folien für die Lehre an der Hochschule Hof
+# Slides for teaching at Hochschule Hof
 
-Ein Beispielfoliensatz mit allen Layouts
+An example deck with all layouts
 
 <!--
-Begrüßung. Dieser Foliensatz zeigt jedes Layout des Templates mindestens einmal. Die erste Demo-Folie jedes Layouts erklärt im Quelltext, was Pflicht ist und wo die Grenzen liegen.
+Welcome. This deck shows every layout of the template at least once. The source of the first demo slide of each layout explains what is required and where the limits are.
 -->
 
 ---
@@ -31,10 +33,10 @@ layout: content
 ---
 
 <!--
-PFLICHT: die Überschrift und die Komponente Agenda.
-OPTIONAL: nichts weiter, die Kapitel kommen automatisch aus allen section-Folien.
-GRENZE: bis sechs Kapitel als Farbkacheln, ab sieben als Liste.
-VERWENDUNG: direkt nach der Titelfolie. Ein Klick auf ein Kapitel springt dorthin.
+REQUIRED: the heading and the Agenda component.
+OPTIONAL: nothing else, the chapters come from all section slides automatically.
+LIMIT: up to six chapters appear as colour tiles, seven or more as a list.
+USE: right after the title slide. A click on a chapter jumps to it.
 -->
 
 # Agenda
@@ -42,7 +44,7 @@ VERWENDUNG: direkt nach der Titelfolie. Ein Klick auf ein Kapitel springt dorthi
 <Agenda></Agenda>
 
 <!--
-Überblick über die beiden Kapitel. Überleitung: Zuerst das Template selbst, dann ein Beispiel aus der Lehre.
+Overview of the two chapters. Transition: first the template itself, then an example from teaching.
 -->
 
 ---
@@ -50,33 +52,34 @@ src: ./chapter/01-template/01-template.md
 ---
 
 ---
-src: ./chapter/02-prozesse/02-prozesse.md
+src: ./chapter/02-processes/02-processes.md
 ---
 
 ---
 layout: closing
-kicker: Vielen Dank
+kicker: Thank you
+contactLabel: Contact
 ---
 
 <!--
-PFLICHT: eine Überschrift.
-OPTIONAL: kicker, ein Satz, ::contact:: mit Kontaktzeilen, contactLabel (Standard „Kontakt“).
-GRENZE: Titel höchstens zwei Zeilen, höchstens vier Kontaktzeilen.
-VERWENDUNG: immer die letzte Folie.
+REQUIRED: a heading.
+OPTIONAL: kicker, a sentence, ::contact:: with contact lines, contactLabel (default "Kontakt").
+LIMIT: title at most two lines, at most four contact lines.
+USE: always the last slide.
 -->
 
-# Fragen und Feedback
+# Questions and feedback
 
-Die Folien entstehen als Code und liegen im Repository der Veranstaltung.
+The slides are written as code and kept in the repository of the course.
 
 ::contact::
 
-Name der Lehrperson
+Name of the lecturer
 
-Fakultät · Raum
+Department · Room
 
-vorname.nachname@hof-university.de
+firstname.lastname@hof-university.de
 
 <!--
-Abschluss. Auf Sprechstunde und Kontaktweg hinweisen.
+Closing. Mention office hours and how to get in touch.
 -->

@@ -16,5 +16,5 @@ const LABELS = {
   },
 }
 
-/** Feste Texte des Themes, englisch in einem englischen Foliensatz, sonst deutsch. */
+/** Fixed texts of the theme, in English in an English deck, otherwise in German. */
 export const useLabels = () => LABELS[isEnglish(configs) ? 'en' : 'de']

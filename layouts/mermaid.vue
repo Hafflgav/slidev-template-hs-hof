@@ -16,7 +16,7 @@ defineProps<{ kicker?: string, frontmatter?: Record<string, unknown> }>()
   flex-direction: column;
 }
 
-/* Slidev rendert den Mermaid-Block in ein Element mit der Klasse "mermaid". */
+/* Slidev renders the Mermaid block into an element with the class "mermaid". */
 .mermaid-slide :deep(.mermaid) {
   display: flex;
   flex: 1;

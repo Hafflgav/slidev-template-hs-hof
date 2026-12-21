@@ -10,11 +10,11 @@ withDefaults(defineProps<{
 
 <template>
   <div class="hof-slide closing">
-    <!-- Dasselbe Motiv wie auf der Titelfolie, mit der Kontaktfläche an Stelle
-         des Fotos. Vorbild für die gelbe Fläche ist die Kontaktkarte auf der
-         Fakultätsseite Informatik. -->
+    <!-- The same motif as on the title slide, with the contact area in place of
+         the photo. The yellow area is modelled on the contact card on the page of
+         the Department for Computer Science. -->
     <div class="closing__motif">
-      <!-- Ohne ::contact:: bleibt die Fläche als Motiv stehen, aber ohne Beschriftung. -->
+      <!-- Without ::contact::, the area stays as part of the motif, but without a label. -->
       <div class="closing__panel hof-plane hof-color-yellow hof-prose" :aria-hidden="$slots.contact ? undefined : 'true'">
         <template v-if="$slots.contact">
           <p class="hof-kicker">{{ contactLabel }}</p>
@@ -34,7 +34,7 @@ withDefaults(defineProps<{
 </template>
 
 <style scoped>
-/* Logo oben, Text unten: ein langer Titel kann so nicht in das Logo laufen. */
+/* Logo at the top, text at the bottom: a long title cannot run into the logo. */
 .closing {
   display: grid;
   grid-template-columns: 365px;
@@ -62,8 +62,8 @@ withDefaults(defineProps<{
   margin-bottom: 0;
 }
 
-/* Balken und Quadrat hängen am unteren Rand der Kontaktfläche und wandern mit,
-   wenn sie wächst. Der Text beginnt rechts davon. */
+/* The bar and the square hang on the bottom edge of the contact area and move
+   with it when it grows. The text starts to their right. */
 .closing__motif {
   position: absolute;
   top: 100px;

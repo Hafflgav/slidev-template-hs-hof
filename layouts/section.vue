@@ -36,7 +36,7 @@ const kickerText = computed(() => props.kicker ?? `${labels.chapter} ${index.val
   align-content: center;
 }
 
-/* Die Überschrift ist die Farbfläche, wie die quadratischen Fragekacheln der Website. */
+/* The heading is the coloured area, like the square question tiles of the website. */
 .section :deep(h1) {
   grid-column: 1;
   grid-row: 1 / span 20;

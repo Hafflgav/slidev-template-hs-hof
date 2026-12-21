@@ -6,21 +6,21 @@ import { useLabels } from './useLabels'
 export type ChapterColor = 'yellow' | 'green' | 'red' | 'blue'
 
 export interface Chapter {
-  /** Foliennummer des section-Layouts */
+  /** Slide number of the section layout */
   no: number
-  /** Letzte Foliennummer, die zum Kapitel gehört */
+  /** Last slide number that belongs to the chapter */
   lastNo: number
   index: number
   title: string
   color: ChapterColor
 }
 
-// Reihenfolge wie bei den Kacheln auf der Startseite der Hochschule.
+// Same order as the tiles on the university's home page.
 const CHAPTER_COLORS: ChapterColor[] = ['yellow', 'green', 'red', 'blue']
 
 export const chapterColor = (index: number) => CHAPTER_COLORS[index % CHAPTER_COLORS.length]
 
-/** Ein Kapitel beginnt mit jeder Folie im Layout `section`. */
+/** Every slide with the layout `section` starts a chapter. */
 export function useChapters() {
   const { slides } = useNav()
   const labels = useLabels()
@@ -32,8 +32,8 @@ export function useChapters() {
       const fm = slide?.frontmatter ?? {}
       if (fm.layout === 'section') {
         const index = out.length
-        // Ohne eigene Farbe folgt ein Kapitel auf die Farbe des vorigen, damit
-        // zwei Kapitel nie gleich aussehen.
+        // Without a colour of its own, a chapter takes the one that follows the
+        // previous chapter's, so that two chapters in a row never look the same.
         const previous = out.at(-1)?.color
         out.push({
           no: route.no,
