@@ -11,6 +11,20 @@ Pfade: Die Einstiegsdatei heißt im Template `deck/slides.md`, in einem eigenen 
 3. Sprechernotizen stehen als letzter Kommentar am Ende der Folie. Slidev übernimmt nur diesen Kommentar als Notiz.
 4. Vor dem Abschluss müssen `npm run check` und `npm run build` fehlerfrei laufen. Geänderte Folien als PNG ansehen: `npm run vorschau -- --range N` schreibt sie nach `.slidev/vorschau/`.
 
+## Sprache
+
+Ohne Angabe ist ein Foliensatz deutsch. Für einen englischen gehören zwei Angaben in die Kopfzeilen der Einstiegsdatei. Mit `lang` allein behandelt der Browser alle Folien nach der ersten weiter als deutsch:
+
+```yaml
+lang: en
+htmlAttrs:
+  lang: en
+```
+
+Vor Quellenangaben steht dann „Source:“ statt „Quelle:“, in der Agenda und auf Kapitelfolien „Chapter 1“ statt „Kapitel 1“, und der Browser trennt und liest den Text nach englischen Regeln. In jeder anderen Sprache bleiben diese Beschriftungen deutsch.
+
+Andere Vorgaben bleiben auch in einem englischen Foliensatz deutsch und werden je Folie ersetzt: „Kontakt“ mit `contactLabel`, die Beschriftungen von `goodbad` mit `leftLabel`, `rightLabel`, `goodLabel` und `badLabel`.
+
 ## Layouts
 
 | Layout | Wofür | Pflicht | Optional | Grenze |

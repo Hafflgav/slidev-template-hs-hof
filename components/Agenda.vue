@@ -2,9 +2,11 @@
 import { computed } from 'vue'
 import { useNav } from '@slidev/client'
 import { useChapters } from '../composables/useChapters'
+import { useLabels } from '../composables/useLabels'
 
 const { go } = useNav()
 const { chapters } = useChapters()
+const labels = useLabels()
 
 // Bis sechs Kapitel als Kacheln wie auf der Startseite, sonst als Liste.
 const asTiles = computed(() => chapters.value.length <= 6)
@@ -26,7 +28,7 @@ function jump(event: MouseEvent, no: number) {
     aria-label="Agenda"
   >
     <p v-if="!chapters.length" class="agenda__empty">
-      Noch keine Kapitel. Ein Kapitel beginnt mit einer Folie im Layout section.
+      {{ labels.noChapters }}
     </p>
     <button
       v-for="chapter in chapters"
@@ -36,7 +38,7 @@ function jump(event: MouseEvent, no: number) {
       :class="asTiles ? ['hof-plane', `hof-color-${chapter.color}`] : []"
       @click="jump($event, chapter.no)"
     >
-      <span class="agenda__no">Kapitel {{ chapter.index + 1 }}</span>
+      <span class="agenda__no">{{ labels.chapter }} {{ chapter.index + 1 }}</span>
       <span class="agenda__title">{{ chapter.title }}</span>
     </button>
   </nav>

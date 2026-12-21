@@ -1,6 +1,7 @@
 import { computed } from 'vue'
 import { useNav } from '@slidev/client'
 import { cleanTitle } from '../utils/cleanTitle'
+import { useLabels } from './useLabels'
 
 export type ChapterColor = 'yellow' | 'green' | 'red' | 'blue'
 
@@ -22,6 +23,7 @@ export const chapterColor = (index: number) => CHAPTER_COLORS[index % CHAPTER_CO
 /** Ein Kapitel beginnt mit jeder Folie im Layout `section`. */
 export function useChapters() {
   const { slides } = useNav()
+  const labels = useLabels()
 
   const chapters = computed<Chapter[]>(() => {
     const out: Chapter[] = []
@@ -37,7 +39,7 @@ export function useChapters() {
           no: route.no,
           lastNo: route.no,
           index,
-          title: cleanTitle(slide.title) || `Kapitel ${index + 1}`,
+          title: cleanTitle(slide.title) || `${labels.chapter} ${index + 1}`,
           color: CHAPTER_COLORS.includes(fm.color) ? fm.color : chapterColor(previous ? CHAPTER_COLORS.indexOf(previous) + 1 : 0),
         })
       }

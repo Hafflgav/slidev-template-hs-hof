@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useLabels } from '../composables/useLabels'
 import { withBase } from '../utils/withBase'
 
 withDefaults(defineProps<{
@@ -13,6 +14,8 @@ withDefaults(defineProps<{
   side: 'right',
   fit: 'cover',
 })
+
+const labels = useLabels()
 </script>
 
 <template>
@@ -23,7 +26,7 @@ withDefaults(defineProps<{
     </div>
     <figure class="content-image__figure">
       <img :src="withBase(image)" :alt="imageAlt ?? ''" :style="{ objectFit: fit }">
-      <figcaption v-if="source">Quelle: {{ source }}</figcaption>
+      <figcaption v-if="source">{{ labels.source }} {{ source }}</figcaption>
     </figure>
   </div>
 </template>

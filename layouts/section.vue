@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { useSlideContext } from '@slidev/client'
 import { chapterColor, useChapters } from '../composables/useChapters'
+import { useLabels } from '../composables/useLabels'
 
 const props = defineProps<{
   kicker?: string
@@ -11,11 +12,12 @@ const props = defineProps<{
 
 const { $page } = useSlideContext()
 const { chapters } = useChapters()
+const labels = useLabels()
 
 const chapter = computed(() => chapters.value.find(c => c.no === $page.value))
 const index = computed(() => chapter.value?.index ?? 0)
 const color = computed(() => chapter.value?.color ?? chapterColor(index.value))
-const kickerText = computed(() => props.kicker ?? `Kapitel ${index.value + 1}`)
+const kickerText = computed(() => props.kicker ?? `${labels.chapter} ${index.value + 1}`)
 </script>
 
 <template>
