@@ -1,6 +1,6 @@
 {
   "name": "slidev-theme-hs-hof",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "Slidev theme and example deck in the look of the Hochschule Hof website. Unofficial; the logo is not included.",

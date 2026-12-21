@@ -159,15 +159,15 @@ Without it, pnpm stops the installation with `ERR_PNPM_IGNORED_BUILDS`. In that 
 
 **2. Install**, in one of two ways:
 
-- **Option A, Git tag.** Requires a tag in this repository, for example `v0.1.0`:
+- **Option A, Git tag.** Requires a tag in this repository, for example `v0.2.0`:
 
   ```bash
-  npm install -D -E @slidev/cli@53.5.2 playwright-chromium@1.66.1 github:Hafflgav/slidev-template-hs-hof#v0.1.0
+  npm install -D -E @slidev/cli@53.5.2 playwright-chromium@1.66.1 github:Hafflgav/slidev-template-hs-hof#v0.2.0
   ```
 
   From npm 12 on, Git dependencies are blocked. In that case, append `--allow-git=all` or write `allow-git=all` into the project's `.npmrc`.
 
-- **Option B, package file.** Needs no approval for Git dependencies; tested with npm 10 to 12 and pnpm 12. Run `npm pack` in the template repository; this creates `slidev-theme-hs-hof-<version>.tgz`, for example `slidev-theme-hs-hof-0.1.0.tgz`. Copy this file into the folder `vendor/` of the other repository and install it there, replacing `<version>` with the version in the file name:
+- **Option B, package file.** Needs no approval for Git dependencies; tested with npm 10 to 12 and pnpm 12. Run `npm pack` in the template repository; this creates `slidev-theme-hs-hof-<version>.tgz`, for example `slidev-theme-hs-hof-0.2.0.tgz`. Copy this file into the folder `vendor/` of the other repository and install it there, replacing `<version>` with the version in the file name:
 
   ```bash
   npm install -D -E @slidev/cli@53.5.2 playwright-chromium@1.66.1 ./vendor/slidev-theme-hs-hof-<version>.tgz
