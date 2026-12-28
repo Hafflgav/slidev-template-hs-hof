@@ -5,8 +5,9 @@ dist/
 *.tgz
 .DS_Store
 
-# PDF and PNG exports (without --output, Slidev calls them slides-export*)
-/*.pdf
+# PDF and PNG exports (without --output, Slidev calls them slides-export*) and
+# printed handouts
+*.pdf
 *-export/
 *-export.*
 

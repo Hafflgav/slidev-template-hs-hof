@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { findColumns, logoMotion } from '../utils/logoMotion.ts'
+import { findColumns, logoMotion } from '../utils/logo.mjs'
 
 // Invented shapes, not the logo: two columns with blocks of 10 and 30 units, plus
 // a single shape, two letters on separate lines and a thin rule.

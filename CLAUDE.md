@@ -13,5 +13,6 @@ The project language is English, in British spelling: code, comments, documentat
 - Use fixed px sizes on the 980 px wide slide, no `vw` units: the screen and the PDF should look the same.
 - Every layout needs a demo slide with a complete hint block; add new layouts to `AUTHORING.md` and `README.md`.
 - `deck/brand/` stays local. Never commit the university's logo, not even in exports or screenshots. Renew `docs/preview.png` only with `npm run preview:image`; the script moves `deck/brand` aside while it captures the slides, so that the picture shows the placeholder.
-- Before you finish: run `npm run check` and `npm run build`, export the affected slides with `npm run preview -- --range N` and look at them in `.slidev/preview/`.
+- What the commands in `bin/` share with the slides is in `utils/*.mjs`, not in TypeScript: Node does not load `.ts` files from `node_modules`, where the theme is in other repositories.
+- Before you finish: run `npm run check`, `npm test` and `npm run build`, export the affected slides with `npm run preview -- --range N` and look at them in `.slidev/preview/`. After changes to the handouts, run `npm run handouts` and look at the PDF in `handouts/`.
 - Only when explicitly asked: `npm publish`, remove `private`, change the licence, set tags, push.

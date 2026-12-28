@@ -1,6 +1,6 @@
 {
   "name": "slidev-theme-hs-hof",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "description": "Slidev theme and example deck in the look of the Hochschule Hof website. Unofficial; the logo is not included.",
@@ -34,6 +34,7 @@
     }
   },
   "bin": {
+    "hof-handout": "bin/handout.mjs",
     "hof-slides-check": "bin/check.mjs"
   },
   "files": [
@@ -48,6 +49,7 @@
     "bin",
     "deck/slides.md",
     "deck/chapter",
+    "deck/worksheets",
     "global-top.vue",
     "AUTHORING.md",
     "THIRD_PARTY_NOTICES.md",
@@ -60,15 +62,23 @@
     "export:clicks": "slidev export deck/slides.md --with-clicks --output slides-clicks.pdf",
     "preview": "slidev export deck/slides.md --format png --output .slidev/preview",
     "preview:image": "node scripts/preview-image.mjs",
+    "handouts": "node bin/handout.mjs deck/worksheets/order-process.md",
     "check": "node bin/check.mjs deck/slides.md --self",
     "test": "node --test \"test/*.test.mjs\""
   },
   "dependencies": {
     "@iconify-json/lucide": "1.2.168",
-    "@slidev/parser": "53.5.2"
+    "@slidev/parser": "53.5.2",
+    "markdown-it": "15.2.0"
   },
   "peerDependencies": {
-    "@slidev/cli": ">=53.1.0 <54"
+    "@slidev/cli": ">=53.1.0 <54",
+    "playwright-chromium": ">=1.49.0 <2"
+  },
+  "peerDependenciesMeta": {
+    "playwright-chromium": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@slidev/cli": "53.5.2",

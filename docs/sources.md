@@ -59,6 +59,7 @@ Calculated according to WCAG 2.2. The template only uses pairs that reach 4.5:1.
 | Black | Green, shaded `#0AC06E` (inline code) | 8.78 |
 | White | Blue, shaded `#2353D4` (inline code) | 6.44 |
 | Black | Red, lightened `#F13140` (inline code) | 5.25 |
+| White | Black (tag of an open point on handouts) | 21.00 |
 
 Avoided are white on red (4.46), black on blue (4.22), and yellow and green as text colours (below 2:1). Text never stands on overlapping areas.
 
@@ -99,6 +100,22 @@ The sizes are converted from a page width of 1440 px to the slide width of 980 p
 
 Not adopted are the header, the menu, the search, footer links, social media icons, accordions, sliders, pill buttons and campaign graphics.
 
+### Handouts
+
+The website has no counterpart for printed pages, and no printed matter of the university was measured. The design of the handouts (`styles/handout.css`, 28 December 2026) is therefore derived from the slides, with sizes for A4. Colours and fonts are the same.
+
+| Element | Model | Value in print |
+|---|---|---|
+| Page | none | A4, text margins of 20 mm at the sides, 17 mm at the top from page 2 on and 19 mm at the bottom |
+| Title block | `cover` | motif in the proportions of the title slide (1 px = 0.14 mm), the blue area runs to the edge of the paper; logo 33 mm wide, title Sora 23/29 pt, kicker 9.5/13 pt in capitals |
+| Text | content slides | Source Sans 3 in 10.5/15 pt, because pages are read and not projected |
+| Headings | none | Sora 14.5/19 pt with a square of 4.6 mm in the margin, in the order of the chapter colours |
+| Colour tiles | `CardGrid flush` | order yellow, green, blue, red. Red comes last, unlike on the home page, because black on red is the weakest pair and hard to read in a black-and-white print |
+| Tables | `styles/table.css` | 9.5/13 pt, header Sora 8.8/13 pt, rules 0.2 mm |
+| Notes and open points | light cards; yellow contact area of `closing` | open points with a tag in white on black, Sora 8.5/15 pt |
+| Boxes to tick | none | 3.7 mm, black line of 0.3 mm |
+| Footer | footer of the slides | 8.5/12 pt, course and title on the left, page number on the right |
+
 ## 2. Comparison with official guidelines
 
 No public design guideline, logo package or presentation template could be found. The search covered the website's own search, the sitemap, about 700 pages of the university's domains, the full text of about 600 PDF documents, the Internet Archive and general search engines.
@@ -137,7 +154,7 @@ The source, checksums and retrieval date of both files are in `docs/logo-provena
 
 - The PDFs contain two colour versions: screen colours (`#2962FA`, `#FECE00`, `#0BDA7D`, `#FF3E50`) and a muted colour version (`#0069B4`, `#FFDD00`, `#45AE54`, `#E7343F`), the latter in print PDFs among others. Which one is binding has not been published. The template uses the screen colours of the website.
 - Clear space: the earlier official SVG has a margin of exactly one emblem width on the left, top and bottom. The template keeps this distance. No written rule for it was found (assumption).
-- Minimum size: not known. The template shows the logo 92 px wide on content slides and 170 px wide on title and closing slides, at a slide width of 980 px.
+- Minimum size: not known. The template shows the logo 92 px wide on content slides and 170 px wide on title and closing slides, at a slide width of 980 px. On handouts it is 33 mm wide; the emblem, and with it the clear space, then measures 6.9 mm.
 - The logo only stands on white. An approved version for coloured or dark areas is missing.
 
 ### Animation
@@ -147,7 +164,7 @@ The logo in the header of the website is animated. The university describes this
 - The wordmark and the black square stand still. In both columns of the emblem, the two colour blocks swap places, on the left in each of the four moves, on the right in every second one. On the left, they also swap their heights in every second move.
 - A move takes 1.4 s, about 0.6 s of it motion and 0.8 s rest. The motion corresponds to `cubic-bezier(.3, 0, .1, 1)`; the mean deviation from the measured positions is just over 1% of the distance.
 
-The template adopts the sequence, timing and easing (`utils/logoMotion.ts`). It reads shapes and colours from the local logo file at runtime; the repository contains none of them. Differences:
+The template adopts the sequence, timing and easing (`utils/logo.mjs`). It reads shapes and colours from the local logo file at runtime; the repository contains none of them. Differences:
 
 - The loop starts at rest, so that the slide shows the original first.
 - The logo only moves on title and closing slides. In the corner of content slides it stands still, because constant motion next to the text is distracting.
@@ -156,11 +173,12 @@ The template adopts the sequence, timing and easing (`utils/logoMotion.ts`). It 
 ### Implementation in the template
 
 - `components/HofLogo.vue` shows `brand/logo.svg` (also `.png` or `.webp`) from the deck's folder. Without the file, a dashed placeholder appears.
-- `composables/useLogo.ts` recognises the emblem by two columns of two flush blocks each. It then crops the empty margin of the SVG file, because the layouts keep the clear space themselves, and creates the moving version. The file itself stays unchanged, and any other file appears as it is.
-- `.gitignore` excludes the folder `deck/brand/` and PDF and PNG exports; this alone prevents them from being committed. `npm run check` finds copies of the logo file outside `deck/brand/`, locally before the commit and in the CI. The CI reports committed files from `deck/brand/` and exports only after the push.
+- `utils/logo.mjs` recognises the emblem by two columns of two flush blocks each. It then crops the empty margin of the SVG file, because the layouts keep the clear space themselves, and creates the moving version. The file itself stays unchanged, and any other file appears as it is.
+- `bin/handout.mjs` puts the same file, cropped in the same way, into the PDF of a handout, and without the file the placeholder.
+- `.gitignore` excludes the folder `deck/brand/`, all PDF files and PNG exports; this alone prevents them from being committed. `npm run check` finds copies of the logo file outside `deck/brand/`, locally before the commit and in the CI. The CI reports committed files from `deck/brand/`, PDF files and exports only after the push.
 - The npm package contains no logo, because `deck/brand` is not listed in `files`.
 - `docs/preview.png` shows the placeholder. `npm run preview:image` moves `deck/brand/` to `.slidev/` while it captures the slides and puts the folder back afterwards.
-- A built deck (`npm run build`) and a PDF export contain the logo if it exists locally. Anyone who makes a build public, for example on GitHub Pages, also publishes the logo.
+- A built deck (`npm run build`), a PDF export and a printed handout contain the logo if it exists locally. Anyone who makes a build public, for example on GitHub Pages, also publishes the logo.
 
 ## 4. Rights of use
 
@@ -176,7 +194,7 @@ For the three cases, this means:
 
 | Case | Allowed | Forbidden | Status |
 |---|---|---|---|
-| Show the logo on slides in teaching | no statement | no statement | open |
+| Show the logo on slides and handouts in teaching | no statement | no statement | open |
 | Pass on the logo file in a public GitHub repository | no statement | no statement | open, therefore not committed |
 | Put a repository with the logo under an open source licence | no statement | no statement | open; the repository is under the MIT licence without the logo |
 
@@ -205,11 +223,12 @@ The website uses "Source Sans Pro" in version 18. Source Sans 3 is the successor
 6. The logo in the corner, the footer with the page number and the layouts `interactive`, `mermaid` and `diagram` are slide elements without a model on the website.
 7. The emblem may move on slides the way it does on the website, because the university shows its logo like this itself.
 8. Syntax colours, the shading of inline code on coloured areas and the colours of Mermaid diagrams are derived from the university's colours.
+9. Handouts may look like the slides, because there is no known rule for printed pages.
 
 ## 7. Open points
 
-1. **Get approval for the logo.** Clarify in writing with the university's communications team whether the logo may be (a) shown on slides, (b) passed on as a file in a public repository, (c) kept in a repository under an open source licence and (d) animated on slides as on the website. The answer must show who decides for the university.
-2. **Request the style guide and the presentation template** and compare the template with them: logo versions, clear space, minimum size, binding colours, fonts.
+1. **Get approval for the logo.** Clarify in writing with the university's communications team whether the logo may be (a) shown on slides and handouts, (b) passed on as a file in a public repository, (c) kept in a repository under an open source licence and (d) animated on slides as on the website. The answer must show who decides for the university.
+2. **Request the style guide and the presentation template** and compare the template with them: logo versions, clear space, minimum size, binding colours, fonts, printed pages.
 3. **Request approved logo files:** SVG or EPS with clear space, a version for dark and coloured areas, the binding colour version, if applicable the English wordmark.
 4. **Licence of the repository:** done on 10 November 2026. Code, configuration and documentation are under the MIT licence (`LICENSE`). The name, logo, slogan and other marks of the university are excluded, and the fonts stay under the OFL.
 5. **Clarify the slogan** if it is to appear on slides.
