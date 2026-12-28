@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { isEnglish } from '../utils/isEnglish.ts'
+import { isEnglish } from '../utils/isEnglish.mjs'
 
 // Unless the deck sets it, htmlAttrs.lang is German because of the theme.
 const htmlAttrs = { lang: 'de' }

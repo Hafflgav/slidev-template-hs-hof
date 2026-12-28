@@ -102,7 +102,7 @@ global/, global-top.vue
                       logo in the corner, footer with chapter and page number
 styles/               colours (theme.css), fonts, typography, code, tables
 setup/                colours for Mermaid and code, Markdown preprocessing, chapter resources
-composables/, utils/  shared logic
+composables/, utils/  shared logic; .mjs files are also used by the commands in bin/
 assets/               fonts with licence texts, logo placeholder
 bin/check.mjs         the check
 deck/                 example deck

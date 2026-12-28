@@ -381,7 +381,7 @@ if (agendaAt && !hasSections)
 
 if (self) {
   const dirs = ['styles', 'layouts', 'components', 'composables', 'utils', 'global', 'setup'].map(d => join(THEME, d)).filter(existsSync)
-  const sources = [...dirs.flatMap(walk), join(THEME, 'global-top.vue')].filter(f => /\.(?:css|vue|ts)$/.test(f) && existsSync(f))
+  const sources = [...dirs.flatMap(walk), join(THEME, 'global-top.vue')].filter(f => /\.(?:css|vue|ts|mjs)$/.test(f) && existsSync(f))
   const tokensFile = join(THEME, 'styles', 'theme.css')
   const literalFiles = [tokensFile, join(THEME, 'setup', 'mermaid.ts'), join(THEME, 'setup', 'shiki.ts')]
   const defined = new Set([...readFileSync(tokensFile, 'utf8').matchAll(/(?:^|[\s;{])(--hof-[\w-]+)\s*:/g)].map(m => m[1]))

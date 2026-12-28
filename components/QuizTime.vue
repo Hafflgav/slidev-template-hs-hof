@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { configs, useIsSlideActive, useNav, useSlideContext } from '@slidev/client'
-import { chapterColor } from '../composables/useChapters'
-import { isEnglish } from '../utils/isEnglish'
+import { chapterColor } from '../utils/chapterColors.mjs'
+import { isEnglish } from '../utils/isEnglish.mjs'
 
 const props = defineProps<{
   /** Name of the quiz, also the heading of the slide */

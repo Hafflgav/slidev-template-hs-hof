@@ -147,7 +147,7 @@ The logo in the header of the website is animated. The university describes this
 - The wordmark and the black square stand still. In both columns of the emblem, the two colour blocks swap places, on the left in each of the four moves, on the right in every second one. On the left, they also swap their heights in every second move.
 - A move takes 1.4 s, about 0.6 s of it motion and 0.8 s rest. The motion corresponds to `cubic-bezier(.3, 0, .1, 1)`; the mean deviation from the measured positions is just over 1% of the distance.
 
-The template adopts the sequence, timing and easing (`utils/logoMotion.ts`). It reads shapes and colours from the local logo file at runtime; the repository contains none of them. Differences:
+The template adopts the sequence, timing and easing (`utils/logo.mjs`). It reads shapes and colours from the local logo file at runtime; the repository contains none of them. Differences:
 
 - The loop starts at rest, so that the slide shows the original first.
 - The logo only moves on title and closing slides. In the corner of content slides it stands still, because constant motion next to the text is distracting.
@@ -156,7 +156,7 @@ The template adopts the sequence, timing and easing (`utils/logoMotion.ts`). It 
 ### Implementation in the template
 
 - `components/HofLogo.vue` shows `brand/logo.svg` (also `.png` or `.webp`) from the deck's folder. Without the file, a dashed placeholder appears.
-- `composables/useLogo.ts` recognises the emblem by two columns of two flush blocks each. It then crops the empty margin of the SVG file, because the layouts keep the clear space themselves, and creates the moving version. The file itself stays unchanged, and any other file appears as it is.
+- `utils/logo.mjs` recognises the emblem by two columns of two flush blocks each. It then crops the empty margin of the SVG file, because the layouts keep the clear space themselves, and creates the moving version. The file itself stays unchanged, and any other file appears as it is.
 - `.gitignore` excludes the folder `deck/brand/` and PDF and PNG exports; this alone prevents them from being committed. `npm run check` finds copies of the logo file outside `deck/brand/`, locally before the commit and in the CI. The CI reports committed files from `deck/brand/` and exports only after the push.
 - The npm package contains no logo, because `deck/brand` is not listed in `files`.
 - `docs/preview.png` shows the placeholder. `npm run preview:image` moves `deck/brand/` to `.slidev/` while it captures the slides and puts the folder back afterwards.

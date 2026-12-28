@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useSlideContext } from '@slidev/client'
-import { chapterColor, useChapters } from '../composables/useChapters'
+import { useChapters } from '../composables/useChapters'
 import { useLabels } from '../composables/useLabels'
+import { chapterColor } from '../utils/chapterColors.mjs'
 
 const props = defineProps<{
   kicker?: string

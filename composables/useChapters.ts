@@ -1,5 +1,6 @@
 import { computed } from 'vue'
 import { useNav } from '@slidev/client'
+import { CHAPTER_COLORS, chapterColor } from '../utils/chapterColors.mjs'
 import { cleanTitle } from '../utils/cleanTitle'
 import { useLabels } from './useLabels'
 
@@ -14,11 +15,6 @@ export interface Chapter {
   title: string
   color: ChapterColor
 }
-
-// Same order as the tiles on the university's home page.
-const CHAPTER_COLORS: ChapterColor[] = ['yellow', 'green', 'red', 'blue']
-
-export const chapterColor = (index: number) => CHAPTER_COLORS[index % CHAPTER_COLORS.length]
 
 /** Every slide with the layout `section` starts a chapter. */
 export function useChapters() {
