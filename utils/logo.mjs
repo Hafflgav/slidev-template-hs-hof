@@ -1,9 +1,10 @@
-// The local logo file on the slides: recognises the emblem, crops the
+// The local logo file on slides and handouts: recognises the emblem, crops the
 // margin of the file and moves the emblem as in the animated logo of the website.
 // There, the two colour blocks of each column swap places, on the left in each of
 // the four moves, on the right in every second one. Timing and easing were measured
 // on the frames of the GIF (see docs/sources.md). This file only holds the sequence;
 // shapes and colours come from the local logo file alone.
+// Without imports, because bin/handout.mjs loads it into its page as it is.
 
 /** @typedef {{ x: number, y: number, width: number, height: number }} Box */
 

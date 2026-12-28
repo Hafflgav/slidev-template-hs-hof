@@ -6,7 +6,7 @@ Paths: the entry file is called `deck/slides.md` in the template and usually `sl
 
 ## Workflow
 
-1. Copy the matching demo slide and replace the content. The title, agenda and closing are in `slides.md`, the other layouts in `chapter/`. The first demo slide of each layout has a hint block at the top with REQUIRED, OPTIONAL, LIMIT and USE. You can leave it out of your own slides.
+1. Copy the matching demo slide and replace the content. The title, agenda and closing are in `slides.md`, the other layouts in `chapter/`, a page to print in `worksheets/` (see [Handouts](#handouts)). The first demo slide of each layout has a hint block at the top with REQUIRED, OPTIONAL, LIMIT and USE. You can leave it out of your own slides.
 2. A deck has one language, usually German. Code, product names and technical terms stay unchanged.
 3. Speaker notes are the last comment at the end of the slide. Slidev only uses this comment as the note.
 4. Before you finish, `npm run check` and `npm run build` must run without errors. Look at changed slides as PNG: `npm run preview -- --range N` writes them to `.slidev/preview/`.
@@ -125,8 +125,34 @@ firstname.lastname@hof-university.de
 - Include images from `resources/` with `<Figure src="/resources/NN-name/file" alt="…"></Figure>` or the layout options `image` and `diagram`. A Markdown image with `/resources/…` breaks the build; `npm run check` reports that beforehand, as well as paths that do not exist.
 - Diagrams: simple flows as a `mermaid` block, BPMN and other notations as an SVG export from the tool (Camunda Modeler, bpmn.io) with the layout `diagram`.
 
+## Handouts
+
+`hof-handout` prints a Markdown page as an A4 PDF in the look of the slides, for example a worksheet or a fact sheet. The pages are in `worksheets/` next to the entry file. The easiest way is to copy the demo page `worksheets/order-process.md` and replace the content:
+
+```bash
+npx hof-handout worksheets/order-process.md --out handouts
+```
+
+| Markdown | In the PDF |
+|---|---|
+| `# Title` | title block with logo, kicker and course; exactly one per page |
+| `## Heading` | heading with a coloured square, in the order of the chapter colours |
+| table with only centred columns (`:---:`) | colour tiles: the header is the small line, the first row the title, further rows are text |
+| any other table | table; up to half a page high it stays on one page, a longer one breaks between two rows and repeats its header |
+| `> Text` | grey box for a note |
+| `> Open point: Text` or `> Offener Punkt: Text` | yellow box with the tag "Open" or "Offen" |
+| `- [ ] Item` | box to tick |
+| `![What it shows](image.svg)` | image, at most as wide as the text and 120 mm high; a line in italics below it is its caption |
+
+- **Settings** come from the deck, so that slides and handouts match: the course from `themeConfig.course`, the small line above the title from `kicker` (the place for the semester), the language from `lang` and the logo from `brand/`. A page can replace `kicker`, `course` and `lang` in a frontmatter of its own.
+- **Title** at most two lines. With a longer one, the title block grows and takes space from the text.
+- **Tiles** for up to six short items; from five on, three stand in a row. Red comes last, because black on red is the weakest pair and hard to read in a black-and-white print.
+- **Only Markdown.** The command reports components, Mermaid blocks and raw HTML (except `br`, `sub`, `sup` and `kbd`) with file and line and then prints nothing. Export diagrams as SVG. Formulas are not typeset.
+- **Links:** nobody can click on paper, so write out addresses that matter. Links to other files of the repository lead nowhere in a PDF and become italic text.
+- **Comments** are not printed.
+
 ## Do not
 
-- Commit the university's logo as long as there is no approval.
+- Commit the university's logo as long as there is no approval, not even in printed handouts or exports.
 - Invent colours or take them from other sources.
 - Publish (`npm publish`), remove `private` or set or change a licence without asking.

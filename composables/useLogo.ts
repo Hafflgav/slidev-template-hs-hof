@@ -4,6 +4,7 @@ import { prepareLogo } from '../utils/logo.mjs'
 // Vite resolves patterns with a leading "/" relative to the deck's folder. If
 // brand/logo.svg (or .png, .webp) is there, it is used, otherwise the placeholder
 // appears. This keeps the logo out of the theme package until it is approved.
+// bin/handout.mjs looks for the same files.
 const vector = import.meta.glob('/brand/logo.svg', {
   eager: true,
   query: '?raw',

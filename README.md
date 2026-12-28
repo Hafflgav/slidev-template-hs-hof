@@ -1,6 +1,6 @@
 # Slidev template for Hochschule Hof
 
-A reusable [Slidev](https://sli.dev) template for courses, in the look of the website of Hochschule Hof (Hof University of Applied Sciences). It contains a theme with twelve layouts, an example deck, a check for slide sources and this guide.
+A reusable [Slidev](https://sli.dev) template for courses, in the look of the website of Hochschule Hof (Hof University of Applied Sciences). It contains a theme with twelve layouts, an example deck, a command that prints worksheets as A4 PDFs, a check for slide sources and this guide.
 
 > **Unofficial.** Hochschule Hof has not approved this template. Its logo is not in the repository, because the rights to use it are not clarified yet. Origin, rights and assumptions are described in [docs/sources.md](docs/sources.md).
 
@@ -20,7 +20,7 @@ npm run dev
 ## Requirements
 
 - Node.js 22.22 or newer and npm. Tested with Node.js 22.24, 24.24 and 26.15.
-- Chromium for the export as PDF or PNG. `npm ci` downloads it once through `playwright-chromium` (unpacked about 620 MB on macOS, 750 MB on Linux and 1.1 GB on Windows). If you do not export, set `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1` first.
+- Chromium for the export as PDF or PNG and for handouts. `npm ci` downloads it once through `playwright-chromium` (unpacked about 620 MB on macOS, 750 MB on Linux and 1.1 GB on Windows). If you need neither, set `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1` first.
 
 From npm 12 on, install scripts of dependencies are blocked. `allowScripts` in `package.json` allows the script of `playwright-chromium`. `fsevents` does not need its script, because it already ships the compiled file, and stays blocked.
 
@@ -63,6 +63,7 @@ The theme recognises the emblem in the SVG file automatically and then crops an 
 | `npm run export` | `slides.pdf`, one page per slide in its final state |
 | `npm run export:clicks` | `slides-clicks.pdf`, one page per click step |
 | `npm run preview` | every slide as PNG in `.slidev/preview/`; a single one with `npm run preview -- --range 5` |
+| `npm run handouts` | the demo page as `handouts/order-process.pdf`, see [Print handouts](#print-handouts) |
 | `npm run preview:image` | renews `docs/preview.png` from slides 1, 3, 6 and 19; moves `deck/brand/` aside for a moment, so that the picture shows the placeholder |
 
 More options:
@@ -105,9 +106,11 @@ setup/                colours for Mermaid and code, Markdown preprocessing, chap
 composables/, utils/  shared logic; .mjs files are also used by the commands in bin/
 assets/               fonts with licence texts, logo placeholder
 bin/check.mjs         the check
+bin/handout.mjs       prints handouts; design in styles/handout.css
 deck/                 example deck
   slides.md           title, agenda, imports of the chapters, closing
   chapter/NN-name/    NN-name.md and, if needed, resources/
+  worksheets/         demo page for handouts
   brand/              local logo, not in the repository
 docs/                 sources and rights, logo provenance, preview picture
 scripts/              create the logo locally from the flyer, renew the preview picture
@@ -121,6 +124,25 @@ The rules for layouts, components and design are in [AUTHORING.md](AUTHORING.md)
 - Every chapter is a folder `deck/chapter/NN-name/` with `NN-name.md` and, if needed, a folder `resources/`. The chapter file starts with a `section` slide and is included in `deck/slides.md` with `src:`.
 - Layouts and components reach files from `resources/` at `/resources/NN-name/file`, for example `<Figure src="/resources/02-processes/order-process.svg" alt="…"></Figure>`. A Markdown image with this path breaks the build.
 - The first demo slide of each layout has a hint block at the top with REQUIRED, OPTIONAL, LIMIT and USE. Speaker notes are in the last comment of a slide.
+
+## Print handouts
+
+`hof-handout` turns a Markdown page, for example a worksheet, into an A4 PDF in the look of the slides. Course, semester, language and logo come from the deck. [AUTHORING.md](AUTHORING.md#handouts) describes which Markdown becomes tiles, boxes and boxes to tick; the demo page is `deck/worksheets/order-process.md`.
+
+```bash
+npm run handouts
+node bin/handout.mjs deck/worksheets/my-page.md deck/worksheets/another-page.md
+```
+
+The first command prints the demo page, the second one pages of your own. In another repository, it is `npx hof-handout worksheets/my-page.md`.
+
+| Option | Meaning |
+|---|---|
+| `--out <folder>` | folder for the PDFs, otherwise `handouts` |
+| `--deck <slides.md>` | entry file of the deck; otherwise the command looks for `slides.md`, `deck/slides.md` or `slides/slides.md` from the folder of the page upwards |
+| `--executable-path <file>` | an installed Chrome or Chromium from version 131 on instead of the downloaded one |
+
+If there are problems in a page, the command names file and line and prints nothing. The PDFs contain the logo if it exists locally, so do not commit them; `.gitignore` excludes PDF files.
 
 ## Use it in another repository
 
@@ -201,6 +223,7 @@ brand/
 *-export/
 *-export.*
 slides*.pdf
+handouts/
 ```
 
 **4. Logo.** Request, download or create it as described in [Set up the logo](#set-up-the-logo) and save it as `brand/logo.svg` next to `slides.md`. The script `scripts/logo-from-flyer.sh` is not part of the package: run it in a clone of this repository and copy the resulting `deck/brand/logo.svg` over. In a CI, `test -z "$(git ls-files '*brand/*')"` detects a logo that was committed anyway, also in a subfolder.
@@ -208,6 +231,7 @@ slides*.pdf
 **5. More.**
 
 - Templates: the demo slides are in `node_modules/slidev-theme-hs-hof/deck/`.
+- Handouts: copy `node_modules/slidev-theme-hs-hof/deck/worksheets/order-process.md` into a folder `worksheets/` and print it with `npx hof-handout worksheets/order-process.md`, see [Print handouts](#print-handouts).
 - Claude Code: write `@node_modules/slidev-theme-hs-hof/AUTHORING.md` into `CLAUDE.md`, and the rules of the installed theme version apply.
 
 **Update.** With option A, change the tag in the command and run it again. With option B, raise the version of the template before every `npm pack`, and never replace a `.tgz` with a different one of the same name. `npm version patch` raises the version; it needs a clean working tree and creates a commit and a tag. Then run `npm install -D -E ./vendor/slidev-theme-hs-hof-<new version>.tgz` in the other repository and delete the old file. In both cases, run `npm run check` and `npm run build` afterwards, and commit `package.json`, the lockfile (`package-lock.json` or `pnpm-lock.yaml`) and, if you use it, `vendor/` together.
@@ -219,7 +243,7 @@ The design follows the university's website, because no public design guideline 
 ## Troubleshooting
 
 - **Error at the start or warning `EBADENGINE`:** install Node.js 22.22 or newer.
-- **The PDF or PNG export reports "Executable doesn't exist":** run `npx playwright install chromium` or use an installed Chrome with `--executable-path`.
+- **The PDF or PNG export or `hof-handout` reports "Executable doesn't exist":** run `npx playwright install chromium` or use an installed Chrome with `--executable-path`.
 - **Placeholder instead of the logo:** `brand/logo.svg` is missing in the deck's folder, see [Set up the logo](#set-up-the-logo).
 - **The logo does not move:** "Reduce motion" is switched on in the operating system (on Windows, the animation effects are off), or the logo file is not an SVG with the emblem of four colour blocks, see [Animation](#animation).
 - **Slidev asks whether it should install `slidev-theme-hs-hof`:** decline. The package is not in the npm registry; repeat the installation above instead.

@@ -1,0 +1,424 @@
+/*
+ * Print design of the handouts, only used by bin/handout.mjs; the slides do not
+ * load this file. All sizes are fixed for A4. The title block keeps the
+ * proportions of the title slide (1 px = 0.14 mm). Models and values are in
+ * docs/sources.md.
+ */
+:root {
+  --handout-side: 20mm;
+}
+
+/* No side margins, so that the blue area runs to the edge of the paper. The text
+   gets them as padding. --handout-footer comes from utils/handout.mjs. */
+@page {
+  size: A4;
+  margin: 17mm 0 19mm;
+
+  @bottom-left {
+    padding: 0 8mm 0 var(--handout-side);
+    font: 400 8.5pt/12pt var(--hof-font-body);
+    content: var(--handout-footer);
+  }
+
+  @bottom-right {
+    padding-right: var(--handout-side);
+    font: 400 8.5pt/12pt var(--hof-font-heading);
+    white-space: nowrap;
+    content: counter(page) ' / ' counter(pages);
+  }
+}
+
+@page :first {
+  margin-top: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--hof-text);
+  font: 400 10.5pt/15pt var(--hof-font-body);
+  overflow-wrap: break-word;
+  /* Short words move to the next line, only long compounds are hyphenated. */
+  hyphenate-limit-chars: 10 4 4;
+}
+
+main {
+  padding: 8mm var(--handout-side) 0;
+}
+
+main > :first-child {
+  margin-top: 0;
+}
+
+/* Title block, after layouts/cover.vue: logo at the top, text at the bottom. With
+   a long title the block grows, so that the text cannot run into the logo. */
+.cover {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(6mm, 1fr) auto;
+  min-height: 66mm;
+  padding: 11.3mm 62mm 0 var(--handout-side);
+}
+
+.cover__logo {
+  width: 33mm;
+}
+
+.cover__text {
+  grid-row: 3;
+}
+
+.cover__text p {
+  margin: 0;
+}
+
+.cover__text .kicker {
+  margin-bottom: 1.5mm;
+  font-size: 9.5pt;
+  line-height: 13pt;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0 0 2mm;
+  font: 400 23pt/29pt var(--hof-font-heading);
+  text-wrap: balance;
+  hyphens: auto;
+}
+
+/* The motif, after components/HofMotif.vue */
+.motif,
+.motif > * {
+  position: absolute;
+}
+
+.motif {
+  inset: 0;
+}
+
+.motif__area {
+  top: 9mm;
+  right: 0;
+  width: 46.2mm;
+  height: 45.8mm;
+}
+
+.motif__bar {
+  top: 16.7mm;
+  right: 38.6mm;
+  width: 15.3mm;
+  height: 38.1mm;
+}
+
+.motif__square {
+  top: 47.2mm;
+  right: 30.9mm;
+  width: 15.3mm;
+  height: 15.3mm;
+}
+
+/* Headings. The square stands in the margin in the colour of the chapter tiles. */
+h2,
+h3,
+h4,
+h5,
+h6 {
+  break-after: avoid;
+}
+
+h2 {
+  position: relative;
+  margin: 8mm 0 2.5mm;
+  font: 400 14.5pt/19pt var(--hof-font-heading);
+}
+
+h2::before {
+  position: absolute;
+  top: 1.05mm;
+  left: -8mm;
+  width: 4.6mm;
+  height: 4.6mm;
+  background: var(--hof-plane);
+  content: '';
+}
+
+h3 {
+  margin: 5mm 0 1.5mm;
+  font: 400 11.5pt/16pt var(--hof-font-heading);
+}
+
+h4,
+h5,
+h6 {
+  margin: 4mm 0 1mm;
+  font: 700 10.5pt/15pt var(--hof-font-body);
+}
+
+/* Text */
+p {
+  margin: 0 0 2.6mm;
+  orphans: 3;
+  widows: 3;
+}
+
+/* A sentence that introduces a table, a list, a box or an image stays with it, and an
+   image stays with its caption, a line in italics below it. */
+p:has(+ :is(table, ul, ol, pre, .box, .tiles), + p > img),
+p:has(> img):has(+ p > em:first-child) {
+  break-after: avoid;
+}
+
+strong {
+  font-weight: 700;
+}
+
+ul,
+ol {
+  margin: 0 0 3mm;
+  padding-left: 5.5mm;
+}
+
+li {
+  margin-bottom: 0.9mm;
+}
+
+li > p {
+  margin-bottom: 1.5mm;
+}
+
+li > :is(ul, ol) {
+  margin: 0.9mm 0 0;
+}
+
+/* No item breaks in the middle or stands alone at the top or bottom of a page. */
+li:not(:has(ul, ol)) {
+  break-inside: avoid;
+}
+
+li:first-child {
+  break-after: avoid;
+}
+
+li:last-child {
+  break-before: avoid;
+}
+
+/* Boxes to tick */
+.task {
+  position: relative;
+  padding-left: 6.8mm;
+}
+
+ul > .task {
+  margin-left: -5.5mm;
+  list-style: none;
+}
+
+.task input {
+  position: absolute;
+  top: 0.8mm;
+  left: 0;
+  width: 3.7mm;
+  height: 3.7mm;
+  margin: 0;
+  border: 0.3mm solid var(--hof-text);
+  appearance: none;
+}
+
+/* The number of a numbered list stays in front of the box. */
+ol > .task {
+  padding-left: 7.8mm;
+}
+
+ol > .task input {
+  left: 1mm;
+}
+
+.task input:checked::before {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--hof-text);
+  clip-path: polygon(18% 47%, 8% 59%, 40% 88%, 93% 24%, 81% 13%, 39% 65%);
+  content: '';
+}
+
+/* Links as in prose.css: semi-bold, with an arrow if they lead to a website. The
+   arrow is cut out, because a mask leaves a thin line at its edge in the PDF. */
+a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+a[href^='http']::after {
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  margin-left: 0.25em;
+  vertical-align: -0.08em;
+  background: currentColor;
+  clip-path: polygon(12% 46%, 73% 46%, 55% 28%, 61% 22%, 89% 50%, 61% 78%, 55% 72%, 73% 54%, 12% 54%);
+  content: '';
+}
+
+/* Code, after code.css. Paper does not scroll, so long lines wrap. */
+code,
+kbd {
+  font-family: var(--hof-font-mono);
+  font-size: 0.88em;
+}
+
+:not(pre) > code {
+  padding: 0.2mm 1mm;
+  background: var(--hof-panel);
+}
+
+.hof-plane :not(pre) > code {
+  background: var(--hof-code-bg);
+}
+
+pre {
+  margin: 0 0 4mm;
+  padding: 3mm 4mm;
+  background: var(--hof-panel);
+  font-size: 10pt;
+  line-height: 13.5pt;
+  white-space: pre-wrap;
+}
+
+/* Tables, after table.css */
+table {
+  width: 100%;
+  margin: 0 0 4mm;
+  border-collapse: collapse;
+  font-size: 9.5pt;
+  line-height: 13pt;
+}
+
+th,
+td {
+  padding: 1.5mm 2.4mm;
+  text-align: left;
+  vertical-align: top;
+  hyphens: auto;
+}
+
+th {
+  background: var(--hof-panel);
+  font: 400 8.8pt/13pt var(--hof-font-heading);
+  vertical-align: bottom;
+}
+
+/* Overlaps the cells of the header, because PDF viewers show a thin gap between
+   backgrounds that only touch. */
+th + th {
+  box-shadow: -1px 0 var(--hof-panel);
+}
+
+td {
+  border-bottom: 0.2mm solid var(--hof-ink-rule);
+}
+
+/* Empty rows are for writing by hand, so they are as high as a row with text. */
+td:empty::before {
+  content: '\200b';
+}
+
+/* bin/handout.mjs takes the first of three steps in which a table is not wider than
+   the text: short cells stay on one line, all cells wrap between words, or they also
+   wrap within words. */
+.keep-short .short {
+  white-space: nowrap;
+}
+
+.break-words :is(th, td) {
+  overflow-wrap: anywhere;
+}
+
+tr {
+  break-inside: avoid;
+}
+
+tbody tr:first-child {
+  break-after: avoid;
+}
+
+tbody tr:last-child {
+  break-before: avoid;
+}
+
+/* Colour tiles without gaps, after CardGrid flush */
+.tiles {
+  display: grid;
+  margin: 4mm 0 5mm;
+  break-inside: avoid;
+}
+
+.tile {
+  padding: 4mm 4.5mm 5mm;
+  hyphens: auto;
+}
+
+.tile p {
+  margin: 0;
+}
+
+.tile .tile__label {
+  font-size: 9pt;
+  line-height: 13pt;
+}
+
+.tile .tile__title {
+  margin: 0.6mm 0 1.6mm;
+  font: 400 13pt/17pt var(--hof-font-heading);
+}
+
+/* Boxes: a note, or an open point with its tag */
+.box {
+  margin: 0 0 3mm;
+  padding: 2.6mm 4mm 3mm;
+}
+
+.box > :last-child,
+.box li:last-child {
+  margin-bottom: 0;
+}
+
+.box__tag {
+  float: right;
+  margin: 0 0 1mm 4mm;
+  padding: 0 2.4mm;
+  background: var(--hof-black);
+  color: var(--hof-white);
+  font: 400 8.5pt/15pt var(--hof-font-heading);
+}
+
+/* Images */
+img {
+  max-width: 100%;
+  max-height: 120mm;
+}
+
+hr {
+  margin: 5mm 0;
+  border: 0;
+  border-top: 0.2mm solid var(--hof-ink-rule);
+}
+
+/* Tables and code up to half a page high and boxes up to a quarter stay on one page;
+   bin/handout.mjs marks the longer ones. A table that breaks repeats its header, a box
+   its padding. */
+table,
+pre,
+.box {
+  break-inside: avoid;
+}
+
+.breakable {
+  break-inside: auto;
+  box-decoration-break: clone;
+}

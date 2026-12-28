@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0 (unreleased)
+
+- New command `hof-handout`: prints Markdown pages as A4 PDFs in the look of the slides, with a demo page in `deck/worksheets/` and rules in `AUTHORING.md`
+- For this, `markdown-it` is a new dependency and `playwright-chromium` (1.49 or newer) an optional one that the repository of the deck installs itself
+- Helpers that the command shares with the slides are JavaScript now: `utils/isEnglish.mjs`, and `utils/logo.mjs` instead of `utils/logoMotion.ts`
+
 ## 0.2.0 (unreleased)
 
 - The repository is in English: documentation, code comments, messages of the check and the example deck

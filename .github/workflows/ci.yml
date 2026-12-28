@@ -18,7 +18,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      # Only the PDF export needs Chromium, not the build.
+      # npm ci downloads no browser. Only the handouts need one here, and for them the
+      # small headless version is enough.
       PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -29,10 +30,11 @@ jobs:
 
       # This only catches logos and exports that are already committed; npm run
       # check also looks for copies of the logo file in the whole repository.
-      - name: No university logo and no exports in the repository without approval
-        run: test -z "$(git ls-files deck/brand '*-export*' ':(glob)*.pdf')"
+      - name: No university logo, no exports and no PDFs in the repository without approval
+        run: test -z "$(git ls-files deck/brand '*-export*' '*.pdf')"
 
       - run: npm ci
+      - run: npx playwright install --with-deps --only-shell chromium
       - run: npm run check
       - run: npm test
       - run: npm run build
@@ -40,16 +42,22 @@ jobs:
       # As in the README: a path instead of the short name, and the check runs in
       # prebuild. Slidev also builds without errors when the theme is missing, so
       # look for the theme's styles in the build. The theme's MIT licence must
-      # reach the build with the package.
-      - name: Install the theme in a fresh deck and build it
+      # reach the build with the package. The handout shows that the command also
+      # runs from node_modules.
+      - name: Install the theme in a fresh deck, build it and print a handout
         run: |
+          pinned() { echo "$1@$(node -p "require('$GITHUB_WORKSPACE/package.json').devDependencies['$1']")"; }
           npm pack --pack-destination "$RUNNER_TEMP"
           mkdir "$RUNNER_TEMP/consumer"
           cd "$RUNNER_TEMP/consumer"
           npm init -y > /dev/null
           npm pkg set scripts.prebuild="npm run check" scripts.build="slidev build slides.md" scripts.check="hof-slides-check slides.md"
-          npm install -D -E "@slidev/cli@$(node -p "require('$GITHUB_WORKSPACE/package.json').devDependencies['@slidev/cli']")" "$RUNNER_TEMP"/slidev-theme-hs-hof-*.tgz
+          npm install -D -E "$(pinned @slidev/cli)" "$(pinned playwright-chromium)" "$RUNNER_TEMP"/slidev-theme-hs-hof-*.tgz
           printf -- '---\ntheme: ./node_modules/slidev-theme-hs-hof\nlayout: cover\n---\n\n# Test\n' > slides.md
           npm run build
           grep -q -- '--hof-blue' dist/assets/*.css
           grep -q '^MIT License' dist/licenses/LICENSE
+          mkdir worksheets
+          cp node_modules/slidev-theme-hs-hof/deck/worksheets/order-process.md worksheets/
+          npx hof-handout worksheets/order-process.md
+          test -s handouts/order-process.pdf
