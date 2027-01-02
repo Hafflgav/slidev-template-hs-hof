@@ -69,7 +69,7 @@
   "dependencies": {
     "@iconify-json/lucide": "1.2.170",
     "@slidev/parser": "54.0.0",
-    "markdown-it": "15.2.2"
+    "markdown-it": "15.3.0"
   },
   "peerDependencies": {
     "@slidev/addon-mermaid": ">=53.4.0 <55",
