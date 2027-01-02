@@ -181,21 +181,29 @@ Without it, pnpm stops the installation with `ERR_PNPM_IGNORED_BUILDS`. In that 
 
 **2. Install**, in one of two ways:
 
-- **Option A, Git tag.** Requires a tag in this repository, for example `v0.3.0`:
+- **Option A, Git tag.** Requires a tag in this repository, for example `v0.4.0`:
 
   ```bash
-  npm install -D -E @slidev/cli@53.5.2 playwright-chromium@1.66.1 github:Hafflgav/slidev-template-hs-hof#v0.3.0
+  npm install -D -E @slidev/cli@54.0.0 @slidev/addon-mermaid@54.0.0 @slidev/export@54.0.0 playwright-chromium@1.66.1 github:Hafflgav/slidev-template-hs-hof#v0.4.0
   ```
 
   From npm 12 on, Git dependencies are blocked. In that case, append `--allow-git=all` or write `allow-git=all` into the project's `.npmrc`.
 
-- **Option B, package file.** Needs no approval for Git dependencies; tested with npm 10 to 12 and pnpm 12. Run `npm pack` in the template repository; this creates `slidev-theme-hs-hof-<version>.tgz`, for example `slidev-theme-hs-hof-0.3.0.tgz`. Copy this file into the folder `vendor/` of the other repository and install it there, replacing `<version>` with the version in the file name:
+- **Option B, package file.** Needs no approval for Git dependencies; tested with npm 10 to 12 and pnpm 12. Run `npm pack` in the template repository; this creates `slidev-theme-hs-hof-<version>.tgz`, for example `slidev-theme-hs-hof-0.4.0.tgz`. Copy this file into the folder `vendor/` of the other repository and install it there, replacing `<version>` with the version in the file name:
 
   ```bash
-  npm install -D -E @slidev/cli@53.5.2 playwright-chromium@1.66.1 ./vendor/slidev-theme-hs-hof-<version>.tgz
+  npm install -D -E @slidev/cli@54.0.0 @slidev/addon-mermaid@54.0.0 @slidev/export@54.0.0 playwright-chromium@1.66.1 ./vendor/slidev-theme-hs-hof-<version>.tgz
   ```
 
   Commit the `.tgz` file as well.
+
+From Slidev 54 on, some features are packages of their own. Keep them on the same version as `@slidev/cli`:
+
+- `@slidev/addon-mermaid` is needed by every deck with this theme, even without a diagram, because the theme sets the Mermaid colours.
+- `@slidev/export` is needed for the PDF and PNG export, not for `hof-handout`.
+- Formulas, the Monaco editor and others need further packages. `npx slidev migrate slides.md --dry-run` lists what is missing.
+
+The theme also runs with Slidev 53 from 53.1 on. Slidev 53 already contains these features, so leave out the two packages there.
 
 **3. Set up.** The headmatter of `slides.md`:
 
@@ -247,6 +255,8 @@ The design follows the university's website, because no public design guideline 
 - **Placeholder instead of the logo:** `brand/logo.svg` is missing in the deck's folder, see [Set up the logo](#set-up-the-logo).
 - **The logo does not move:** "Reduce motion" is switched on in the operating system (on Windows, the animation effects are off), or the logo file is not an SVG with the emblem of four colour blocks, see [Animation](#animation).
 - **Slidev asks whether it should install `slidev-theme-hs-hof`:** decline. The package is not in the npm registry; repeat the installation above instead.
+- **Slidev reports that `@slidev/addon-mermaid` or `@slidev/export` is not installed:** since Slidev 54, both are packages of their own. Install them in the version of `@slidev/cli`, see [Use it in another repository](#use-it-in-another-repository).
+- **npm reports `ERESOLVE` when you update Slidev from 53 to 54:** the lockfile still holds the packages of version 53. Delete `node_modules` and the lockfile and install again.
 - **`npm audit` reports vulnerabilities:** they come from dependencies of Slidev itself. Do not run `npm audit fix --force`; it downgrades Slidev below the supported version, and the theme no longer starts.
 - **"(global)" in Slidev's start message:** normal, because the example deck is in the subfolder `deck/`.
 - **`ERR_PNPM_IGNORED_BUILDS` during the installation with pnpm:** the approval in `pnpm-workspace.yaml` is missing, see [Use it in another repository](#use-it-in-another-repository).

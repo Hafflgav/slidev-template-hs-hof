@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0 (unreleased)
+
+- Works with Slidev 54 as well as 53 (from 53.1 on)
+- With Slidev 54, every deck needs the package `@slidev/addon-mermaid`, and the PDF and PNG export needs `@slidev/export`; Slidev 53 already contains both
+- Dependencies updated: Slidev 54.0.0, Lucide icons 1.2.170, `markdown-it` 15.2.2
+
 ## 0.3.0 (unreleased)
 
 - New command `hof-handout`: prints Markdown pages as A4 PDFs in the look of the slides, with a demo page in `deck/worksheets/` and rules in `AUTHORING.md`

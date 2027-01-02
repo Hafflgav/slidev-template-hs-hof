@@ -4,9 +4,16 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    # Without update-types, a group also takes major updates. They get pull
+    # requests of their own, so that a breaking change does not hold up the rest.
+    # The Slidev packages only work together in the same version.
     groups:
       npm:
         patterns: ["*"]
+        update-types: [minor, patch]
+      slidev-major:
+        patterns: ["@slidev/*"]
+        update-types: [major]
 
   - package-ecosystem: github-actions
     directory: /

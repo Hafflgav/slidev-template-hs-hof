@@ -52,7 +52,7 @@ jobs:
           cd "$RUNNER_TEMP/consumer"
           npm init -y > /dev/null
           npm pkg set scripts.prebuild="npm run check" scripts.build="slidev build slides.md" scripts.check="hof-slides-check slides.md"
-          npm install -D -E "$(pinned @slidev/cli)" "$(pinned playwright-chromium)" "$RUNNER_TEMP"/slidev-theme-hs-hof-*.tgz
+          npm install -D -E "$(pinned @slidev/cli)" "$(pinned @slidev/addon-mermaid)" "$(pinned playwright-chromium)" "$RUNNER_TEMP"/slidev-theme-hs-hof-*.tgz
           printf -- '---\ntheme: ./node_modules/slidev-theme-hs-hof\nlayout: cover\n---\n\n# Test\n' > slides.md
           npm run build
           grep -q -- '--hof-blue' dist/assets/*.css
