@@ -181,7 +181,7 @@ Without it, pnpm stops the installation with `ERR_PNPM_IGNORED_BUILDS`. In that 
 
 **2. Install**, in one of two ways:
 
-- **Option A, Git tag.** Requires a tag in this repository, for example `v0.4.0`:
+- **Option A, Git tag.** Installs the theme from a tag of this repository, here `v0.4.0`. The versions are listed under [Releases](https://github.com/Hafflgav/slidev-template-hs-hof/releases):
 
   ```bash
   npm install -D -E @slidev/cli@54.0.0 @slidev/addon-mermaid@54.0.0 @slidev/export@54.0.0 playwright-chromium@1.66.1 github:Hafflgav/slidev-template-hs-hof#v0.4.0
