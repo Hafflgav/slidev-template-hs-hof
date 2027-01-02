@@ -1,6 +1,6 @@
 {
   "name": "slidev-theme-hs-hof",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
   "description": "Slidev theme and example deck in the look of the Hochschule Hof website. Unofficial; the logo is not included.",
@@ -15,7 +15,7 @@
   },
   "engines": {
     "node": ">=22.22.0",
-    "slidev": ">=53.1.0 <54"
+    "slidev": ">=53.1.0 <55"
   },
   "slidev": {
     "colorSchema": "light",
@@ -67,21 +67,27 @@
     "test": "node --test \"test/*.test.mjs\""
   },
   "dependencies": {
-    "@iconify-json/lucide": "1.2.168",
-    "@slidev/parser": "53.5.2",
-    "markdown-it": "15.2.0"
+    "@iconify-json/lucide": "1.2.170",
+    "@slidev/parser": "54.0.0",
+    "markdown-it": "15.2.2"
   },
   "peerDependencies": {
-    "@slidev/cli": ">=53.1.0 <54",
+    "@slidev/addon-mermaid": ">=53.4.0 <55",
+    "@slidev/cli": ">=53.1.0 <55",
     "playwright-chromium": ">=1.49.0 <2"
   },
   "peerDependenciesMeta": {
+    "@slidev/addon-mermaid": {
+      "optional": true
+    },
     "playwright-chromium": {
       "optional": true
     }
   },
   "devDependencies": {
-    "@slidev/cli": "53.5.2",
+    "@slidev/addon-mermaid": "54.0.0",
+    "@slidev/cli": "54.0.0",
+    "@slidev/export": "54.0.0",
     "playwright-chromium": "1.66.1"
   },
   "allowScripts": {
